@@ -288,6 +288,94 @@ for(let x of [-3.5,3.5]){
  bulb.position.set(x,.95,4);scene.add(bulb);
 }
 
+/* FAMILY HALL - PART 2 */
+const hallWall = material(0x174638);
+const hallFloor = material(0x80694c);
+const goldFrame = material(0xd5ad60, 0.35);
+const photoSpace = new THREE.MeshStandardMaterial({
+  color: 0x172c25,
+  roughness: 0.9
+});
+
+// Hall floor, walls and ceiling
+box(12, .2, 14, 0, -.12, -31.5, hallFloor);
+box(.3, 4.5, 14, -6, 2.25, -31.5, hallWall);
+box(.3, 4.5, 14, 6, 2.25, -31.5, hallWall);
+box(12, 4.5, .3, 0, 2.25, -38.5, hallWall);
+box(12, .2, 14, 0, 4.5, -31.5, material(0x263e34));
+
+// A warm chandelier
+const chandelier = new THREE.Group();
+chandelier.position.set(0, 3.9, -31.5);
+scene.add(chandelier);
+
+const chandelierStem = new THREE.Mesh(
+  new THREE.CylinderGeometry(.04, .04, .65, 12),
+  goldFrame
+);
+chandelier.add(chandelierStem);
+
+const chandelierRing = new THREE.Mesh(
+  new THREE.TorusGeometry(.8, .055, 8, 32),
+  goldFrame
+);
+chandelierRing.position.y = -.35;
+chandelier.add(chandelierRing);
+
+const chandelierLight = new THREE.PointLight(0xffd28b, 3, 15);
+chandelierLight.position.set(0, -.5, 0);
+chandelier.add(chandelierLight);
+
+// Create one empty golden photo frame
+function makePhotoFrame(x, y, z, rotationY) {
+  const group = new THREE.Group();
+  group.position.set(x, y, z);
+  group.rotation.y = rotationY;
+
+  const outer = new THREE.Mesh(
+    new THREE.BoxGeometry(1.25, 1.05, .13),
+    goldFrame
+  );
+  outer.castShadow = true;
+  group.add(outer);
+
+  const inner = new THREE.Mesh(
+    new THREE.BoxGeometry(1.06, .86, .04),
+    photoSpace
+  );
+  inner.position.z = .085;
+  group.add(inner);
+
+  const innerLight = new THREE.PointLight(0xffd18a, .22, 2);
+  innerLight.position.set(0, 0, .3);
+  group.add(innerLight);
+
+  scene.add(group);
+  return group;
+}
+
+// 8 frames on the left wall
+for (let i = 0; i < 8; i++) {
+  makePhotoFrame(-5.78, 2.35, -26.8 - i * 1.35, Math.PI / 2);
+}
+
+// 8 frames on the right wall
+for (let i = 0; i < 8; i++) {
+  makePhotoFrame(5.78, 2.35, -26.8 - i * 1.35, -Math.PI / 2);
+}
+
+// 4 frames on the back wall
+for (let i = 0; i < 4; i++) {
+  makePhotoFrame(-3.6 + i * 2.4, 2.35, -38.28, 0);
+}
+
+// Warm hall lights
+for (let x of [-4, 0, 4]) {
+  const light = new THREE.PointLight(0xffd49a, 1.1, 8);
+  light.position.set(x, 3.2, -31.5);
+  scene.add(light);
+}
+
 /* STARS */
 const starGeo=new THREE.BufferGeometry();
 const starPositions=[];
@@ -377,13 +465,28 @@ function showWelcome(){
  },900);
 }
 
+
+let inHall = false;
+
 document.getElementById("enterHouse").addEventListener("click",()=>{
- welcome.classList.remove("show");
- setTimeout(()=>{
-  welcome.style.display="none";
-  nextStage.style.display="flex";
- },900);
+  welcome.classList.remove("show");
+
+  setTimeout(()=>{
+    welcome.style.display = "none";
+    nextStage.style.display = "none";
+
+    inHall = true;
+   welcomeShown = false;
+    camera.position.set(0, 1.65, -26);
+    yaw = 0;
+    pitch = 0;
+
+    prompt.style.display = "none";
+    hud.style.display = "block";
+    hint.textContent = "Welcome to our family hall ❤️";
+  }, 900);
 });
+
 
 document.getElementById("backButton").addEventListener("click",()=>{
  nextStage.style.display="none";
@@ -428,18 +531,36 @@ function animate(){
    camera.position.x+= (fx*forward+rx*side)*speed;
    camera.position.z+= (fz*forward+rz*side)*speed;
 
-   camera.position.x=clamp(camera.position.x,-10,10);
-   camera.position.z=clamp(camera.position.z,-12,10);
+   
+if (inHall) {
+  camera.position.x = clamp(camera.position.x, -5.2, 5.2);
+  camera.position.z = clamp(camera.position.z, -37.2, -25.5);
+} else {
+  camera.position.x = clamp(camera.position.x, -10, 10);
+  camera.position.z = clamp(camera.position.z, -12, 10);
+}
+
    camera.position.y=1.65;
 
-   const distance=Math.hypot(camera.position.x,camera.position.z-.4);
-   if(distance<3.6){
-    prompt.style.display="block";
-    hint.textContent="You're at the front door";
-   }else{
-    prompt.style.display="none";
-    hint.textContent="Walk towards the front door";
-   }
+   
+if (!inHall) {
+  const distance = Math.hypot(
+    camera.position.x,
+    camera.position.z - .4
+  );
+
+  if (distance < 3.6) {
+    prompt.style.display = "block";
+    hint.textContent = "You're at the front door";
+  } else {
+    prompt.style.display = "none";
+    hint.textContent = "Walk towards the front door";
+  }
+} else {
+  prompt.style.display = "none";
+  hint.textContent = "Explore the family memories ❤️";
+}
+
   }else{
    doorProgress=Math.min(1,doorProgress+dt*.55);
    const eased=1-Math.pow(1-doorProgress,3);
