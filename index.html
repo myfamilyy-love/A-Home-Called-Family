@@ -1,1 +1,354 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>A Home Called Family ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#10151b;font-family:Georgia,serif}
+#scene{position:fixed;inset:0}
+#intro{
+ position:fixed;inset:0;z-index:5;
+ display:flex;align-items:center;justify-content:center;
+ flex-direction:column;text-align:center;
+ color:#fff;background:linear-gradient(#10151bd9,#10151b66);
+ pointer-events:none;padding:25px;
+}
+#intro h1{font-size:clamp(32px,8vw,55px);font-weight:normal;margin:0 0 12px;color:#f4dfb0}
+#intro p{font-size:16px;line-height:1.7;max-width:330px}
+#start{
+ pointer-events:auto;border:1px solid #e5c98b;
+ color:#f4dfb0;background:#17231c;
+ padding:15px 30px;border-radius:40px;font-size:15px;
+ margin-top:20px;letter-spacing:1px;
+}
+#hint{
+ position:fixed;bottom:25px;left:0;right:0;
+ text-align:center;color:#f5dfb7;font-size:13px;
+ text-shadow:0 2px 5px #000;pointer-events:none;
+}
+#joy{
+ position:fixed;bottom:45px;left:25px;width:110px;height:110px;
+ border-radius:50%;background:#ffffff20;border:1px solid #ffffff50;
+ display:none;touch-action:none;z-index:3;
+}
+#stick{
+ position:absolute;width:43px;height:43px;left:32px;top:32px;
+ border-radius:50%;background:#f0d7a4bb;
+}
+#sound{
+ position:fixed;top:18px;right:18px;z-index:4;
+ border:1px solid #e5c98b;background:#18251e;color:#f5dfb7;
+ border-radius:25px;padding:10px 15px;display:none;
+}
+#message{
+ display:none;position:fixed;z-index:6;inset:0;
+ background:#0b100edc;color:#f5e4c1;
+ align-items:center;justify-content:center;text-align:center;
+ padding:30px;flex-direction:column;
+}
+#message h2{font-size:35px;font-weight:normal}
+#message p{line-height:1.8;max-width:340px}
+</style>
+</head>
+<body>
+<div id="scene"></div>
+
+<div id="intro">
+ <div style="font-size:35px;margin-bottom:16px">🏡</div>
+ <h1>A Home Called Family</h1>
+ <p>Some places are made of bricks.<br>This one is made of memories.</p>
+ <button id="start">OPEN THE GATE</button>
+ <p style="font-size:11px;opacity:.7">A little journey made with love ❤️</p>
+</div>
+
+<div id="hint">Explore the garden and find the front door</div>
+<div id="joy"><div id="stick"></div></div>
+<button id="sound">♫ Music</button>
+
+<div id="message">
+ <div style="font-size:40px">❤️</div>
+ <h2>Welcome Home</h2>
+ <p>Every corner of this house holds a little piece of my heart.<br><br>Come inside. There are memories waiting for you.</p>
+ <button id="inside" style="padding:13px 25px;border-radius:30px;background:#d9bd84;border:0;color:#182018">CONTINUE</button>
+</div>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}
+</script>
+<script type="module">
+import * as THREE from "three";
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x101a27);
+scene.fog = new THREE.Fog(0x101a27,24,65);
+
+const camera = new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,100);
+camera.position.set(0,2.3,10);
+
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.25;
+document.getElementById("scene").appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0xb7c9ed,0x29331f,2));
+const moon=new THREE.DirectionalLight(0xc8d9ff,2);
+moon.position.set(-8,14,7);
+moon.castShadow=true;
+scene.add(moon);
+
+function material(color,roughness=.85){
+ return new THREE.MeshStandardMaterial({color,roughness});
+}
+function box(x,y,z,w,h,d,mat){
+ const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+ o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;
+ scene.add(o);return o;
+}
+function cylinder(x,y,z,r,h,mat){
+ const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,12),mat);
+ o.position.set(x,y,z);o.castShadow=true;scene.add(o);return o;
+}
+
+// Ground and pathway
+box(0,-.22,0,60,.4,60,material(0x24332a));
+const path=material(0x8b816e);
+for(let i=0;i<9;i++){
+ box(0,.015,5.2-i*.95,2.4,.08,.75,path);
+}
+
+// House walls
+const wall=material(0xb6a78d);
+const roof=material(0x34453d);
+const wood=material(0x57351f);
+const glass=new THREE.MeshStandardMaterial({
+ color:0xf4c879,emissive:0xffa83c,emissiveIntensity:1.5
+});
+box(0,2,-4,12,4, .5,wall);
+box(-5.75,2,-1.5,.5,4,5,wall);
+box(5.75,2,-1.5,.5,4,5,wall);
+box(0,4.15,-1.5,12,.35,5.5,roof);
+
+// Roof triangle
+const roofShape=new THREE.Shape();
+roofShape.moveTo(-6,0);roofShape.lineTo(0,2.8);
+roofShape.lineTo(6,0);roofShape.closePath();
+const roofGeo=new THREE.ExtrudeGeometry(roofShape,{depth:5.8,bevelEnabled:false});
+const roofMesh=new THREE.Mesh(roofGeo,roof);
+roofMesh.position.set(0,4.3,1.4);
+roofMesh.rotation.y=0;
+scene.add(roofMesh);
+
+// Windows
+for(const x of [-4.1,4.1]){
+ box(x,2.5,-3.69,1.7,1.6,.12,glass);
+ box(x,2.5,-3.59,.09,1.7,.1,wood);
+ box(x,2.5,-3.58,1.8,.09,.1,wood);
+}
+
+// Porch
+box(0,.1,-3,4,.2,2.2,material(0x71634e));
+for(const x of [-1.8,1.8]){
+ cylinder(x,1,-3,.14,2,material(0xe0d4bd));
+ cylinder(x,2,-3,.24,.18,material(0xd3bd8e));
+}
+
+// Door frame
+box(0,1.45,-3.66,2.15,2.95,.25,wood);
+box(0,1.42,-3.49,1.8,2.8,.1,material(0x33271f));
+
+// Door pivot and panel
+const pivot=new THREE.Group();
+pivot.position.set(-.87,0,-3.35);
+scene.add(pivot);
+const door=new THREE.Mesh(new THREE.BoxGeometry(1.7,2.7,.16),
+ material(0x704528));
+door.position.set(.85,1.4,0);
+door.castShadow=true;
+pivot.add(door);
+
+// Door decorations
+const panelMat=material(0x95633b);
+for(const y of [.65,2.05]){
+ const panel=new THREE.Mesh(new THREE.BoxGeometry(.95,.75,.05),panelMat);
+ panel.position.set(.85,y,.105);pivot.add(panel);
+}
+const knob=new THREE.Mesh(new THREE.SphereGeometry(.09,16,12),
+ material(0xd7b45e));
+knob.position.set(1.52,1.4,.17);pivot.add(knob);
+
+// Warm porch light
+const lamp=new THREE.PointLight(0xffc36c,35,10);
+lamp.position.set(0,3,-2.5);scene.add(lamp);
+
+// Trees
+const green=material(0x304d37);
+for(let i=0;i<12;i++){
+ const x=(i%2===0?-1:1)*(8+Math.random()*7);
+ const z=-7+Math.random()*19;
+ cylinder(x,1,z,.22,2,wood);
+ const crown=new THREE.Mesh(new THREE.SphereGeometry(1.35,12,10),green);
+ crown.position.set(x,2.5,z);
+ crown.scale.y=1.25;crown.castShadow=true;scene.add(crown);
+}
+
+// Garden lights
+for(let i=0;i<7;i++){
+ const x=i%2===0?-2.1:2.1;
+ const z=4-i*1.1;
+ cylinder(x,.35,z,.1,.7,material(0x514735));
+ const glow=new THREE.PointLight(0xffc77c,5,4);
+ glow.position.set(x,.9,z);scene.add(glow);
+ const bulb=new THREE.Mesh(new THREE.SphereGeometry(.12,12,12),glass);
+ bulb.position.set(x,.9,z);scene.add(bulb);
+}
+
+// Stars
+for(let i=0;i<130;i++){
+ const star=new THREE.Mesh(new THREE.SphereGeometry(.035,6,6),
+ new THREE.MeshBasicMaterial({color:0xffe9bc}));
+ star.position.set((Math.random()-.5)*55,5+Math.random()*18,
+ (Math.random()-.5)*40-8);
+ scene.add(star);
+}
+
+// Movement
+let started=false,opening=false,doorOpen=false;
+let move={x:0,y:0};
+let yaw=0,pitch=-.08;
+let dragging=false,lastX=0,lastY=0;
+const joy=document.getElementById("joy");
+const stick=document.getElementById("stick");
+
+function distanceToDoor(){
+ return Math.hypot(camera.position.x,camera.position.z+3.3);
+}
+function openDoor(){
+ if(!started||opening)return;
+ if(distanceToDoor()>4.2){
+ document.getElementById("hint").textContent="Walk closer to the front door first";
+ return;
+ }
+ opening=true;doorOpen=true;
+}
+function animateDoor(){
+ if(!opening)return;
+ pivot.rotation.y=THREE.MathUtils.lerp(pivot.rotation.y,-1.65,.07);
+ if(pivot.rotation.y<-.95){
+ opening=false;
+ document.getElementById("message").style.display="flex";
+ }
+}
+function updateCamera(){
+ const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));
+ const right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));
+ camera.position.addScaledVector(forward,move.y*.09);
+ camera.position.addScaledVector(right,move.x*.09);
+ camera.position.x=THREE.MathUtils.clamp(camera.position.x,-16,16);
+ camera.position.z=THREE.MathUtils.clamp(camera.position.z,-18,16);
+ camera.position.y=2.3;
+ camera.rotation.order="YXZ";
+ camera.rotation.y=yaw;camera.rotation.x=pitch;
+}
+
+document.getElementById("start").onclick=()=>{
+ started=true;
+ document.getElementById("intro").style.display="none";
+ joy.style.display="block";
+ document.getElementById("sound").style.display="block";
+};
+
+document.getElementById("inside").onclick=()=>{
+ document.getElementById("message").style.display="none";
+ document.getElementById("hint").textContent=
+ "This is just the beginning... Your family memories are waiting inside ❤️";
+};
+
+// Tap or click the door
+renderer.domElement.addEventListener("click",e=>{
+ if(!started)return;
+ const ray=new THREE.Raycaster();
+ const mouse=new THREE.Vector2(
+ (e.clientX/innerWidth)*2-1,
+ -(e.clientY/innerHeight)*2+1
+ );
+ ray.setFromCamera(mouse,camera);
+ const hits=ray.intersectObject(door);
+ if(hits.length)openDoor();
+});
+
+// Keyboard
+const keys={};
+addEventListener("keydown",e=>keys[e.key.toLowerCase()]=true);
+addEventListener("keyup",e=>keys[e.key.toLowerCase()]=false);
+
+// Touch joystick
+let joyId=null;
+joy.addEventListener("touchstart",e=>{
+ e.preventDefault();joyId=e.changedTouches[0].identifier;
+},{passive:false});
+joy.addEventListener("touchmove",e=>{
+ e.preventDefault();
+ for(const t of e.changedTouches)if(t.identifier===joyId){
+ const r=joy.getBoundingClientRect();
+ const dx=t.clientX-(r.left+r.width/2);
+ const dy=t.clientY-(r.top+r.height/2);
+ const len=Math.min(34,Math.hypot(dx,dy));
+ const a=Math.atan2(dy,dx);
+ stick.style.transform=`translate(${Math.cos(a)*len}px,${Math.sin(a)*len}px)`;
+ move.x=Math.cos(a)*len/34;
+ move.y=-Math.sin(a)*len/34;
+ }
+},{passive:false});
+function endJoy(e){
+ for(const t of e.changedTouches)if(t.identifier===joyId){
+ joyId=null;move.x=0;move.y=0;stick.style.transform="";
+ }
+}
+joy.addEventListener("touchend",endJoy);
+joy.addEventListener("touchcancel",endJoy);
+
+// Drag to look around
+renderer.domElement.addEventListener("pointerdown",e=>{
+ if(!started)return;dragging=true;lastX=e.clientX;lastY=e.clientY;
+});
+addEventListener("pointerup",()=>dragging=false);
+addEventListener("pointermove",e=>{
+ if(!dragging||e.pointerType==="touch"&&joyId!==null)return;
+ yaw-=(e.clientX-lastX)*.004;
+ pitch=THREE.MathUtils.clamp(pitch-(e.clientY-lastY)*.003,-.65,.55);
+ lastX=e.clientX;lastY=e.clientY;
+});
+
+// Main animation
+function animate(){
+ requestAnimationFrame(animate);
+ if(started){
+ if(keys.w||keys.arrowup)move.y=1;
+ else if(keys.s||keys.arrowdown)move.y=-1;
+ else if(!joyId)move.y=0;
+ if(keys.a||keys.arrowleft)move.x=-1;
+ else if(keys.d||keys.arrowright)move.x=1;
+ else if(!joyId)move.x=0;
+ updateCamera();
+ animateDoor();
+ }
+ renderer.render(scene,camera);
+}
+animate();
+
+addEventListener("resize",()=>{
+ camera.aspect=innerWidth/innerHeight;
+ camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);
+});
+</script>
+</body>
+</html>
+
