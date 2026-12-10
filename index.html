@@ -3,626 +3,462 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#101b18">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#071b17">
 <title>A Home Called Family ❤️</title>
 
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden}
-body{background:#101b18;font-family:Georgia,serif}
-button{font-family:inherit;cursor:pointer}
-#scene{position:fixed;inset:0}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#071b17;font-family:Georgia,serif}
 canvas{display:block}
+button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 
-/* INTRO SCREEN */
+/* INTRO */
 #intro{
- position:fixed;inset:0;z-index:10;
- display:flex;align-items:center;justify-content:center;
- flex-direction:column;text-align:center;
- overflow:hidden;color:#f5e7c5;
- background:
- radial-gradient(ellipse at 50% 55%,#294237 0%,#14251f 48%,#091410 100%);
- transition:opacity 1.5s ease,visibility 1.5s;
+ position:fixed;inset:0;z-index:20;display:flex;align-items:center;
+ justify-content:center;text-align:center;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 42%,#245044 0%,#102c25 45%,#061511 100%);
+ color:#f9e8b5;transition:opacity 1.3s ease,visibility 1.3s;
 }
-#intro.leaving{opacity:0;visibility:hidden;pointer-events:none}
+#intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+.intro-content{width:100%;padding:25px;position:relative;z-index:2}
+.eyebrow{font:11px Arial,sans-serif;letter-spacing:5px;color:#d5b66c;margin-bottom:20px}
+.intro-title{font-size:clamp(38px,9vw,65px);line-height:1.08;margin:0 auto 15px;
+ text-shadow:0 0 30px #d9b66a55;animation:rise 1.4s both}
+.intro-sub{font-size:16px;line-height:1.7;color:#e7ddc4;max-width:330px;margin:0 auto 28px;
+ animation:rise 1.8s both}
+.house-art{width:min(75vw,310px);height:190px;margin:0 auto 26px;position:relative;
+ animation:float 4s ease-in-out infinite}
+.house-roof{position:absolute;left:8%;top:12%;width:84%;height:90px;
+ background:linear-gradient(145deg,#a77a3e,#604323);clip-path:polygon(50% 0,100% 100%,0 100%);
+ filter:drop-shadow(0 8px 8px #0008)}
+.house-body{position:absolute;left:18%;top:67px;width:64%;height:112px;
+ background:linear-gradient(90deg,#d5b987,#f1d9a8,#c7a574);border:3px solid #9a7442}
+.house-door{position:absolute;left:42%;bottom:0;width:20%;height:78px;
+ background:linear-gradient(90deg,#3b2418,#76502d);border:3px solid #a77d43;border-radius:4px 4px 0 0}
+.house-window{position:absolute;top:86px;width:35px;height:39px;background:#ffdb83;
+ box-shadow:0 0 25px 8px #ffd77b88;border:4px solid #704b2a}
+.house-window.left{left:24%}.house-window.right{right:24%}
+.intro-button,.gold-button{
+ border:1px solid #e8c77e;color:#18271e;
+ background:linear-gradient(120deg,#b78b45,#f5dfa0,#b78b45);
+ padding:16px 30px;border-radius:40px;font:bold 12px Arial,sans-serif;
+ letter-spacing:3px;box-shadow:0 0 25px #e6bd6b55;
+ transition:transform .25s,box-shadow .25s;position:relative;overflow:hidden
+}
+.intro-button:active,.gold-button:active{transform:scale(.96)}
+.intro-button:after{content:"";position:absolute;top:0;left:-100%;width:60%;height:100%;
+ background:linear-gradient(90deg,transparent,#ffffff99,transparent);animation:shine 3s infinite}
+.intro-footer{font:10px Arial,sans-serif;letter-spacing:3px;color:#c9b98e;margin-top:30px}
+.firefly{position:absolute;width:4px;height:4px;border-radius:50%;background:#ffe7a3;
+ box-shadow:0 0 13px 4px #ffe7a366;animation:fly 7s infinite ease-in-out}
+@keyframes rise{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{50%{transform:translateY(-9px)}}
+@keyframes shine{50%,100%{left:140%}}
+@keyframes fly{0%,100%{transform:translate(0,0);opacity:.2}50%{transform:translate(30px,-55px);opacity:1}}
 
-#intro:before,#intro:after{
- content:"";position:absolute;inset:15px;
- border:1px solid #c5a66b55;pointer-events:none;
-}
-#intro:after{inset:23px;border-color:#c5a66b22}
+/* WALKING UI */
+#hud{position:fixed;inset:0;z-index:4;pointer-events:none;display:none}
+#hint{position:absolute;top:18px;left:50%;transform:translateX(-50%);
+ color:#f7e9c5;background:#071b17bb;border:1px solid #c9a65b66;
+ border-radius:25px;padding:10px 17px;font:11px Arial,sans-serif;letter-spacing:1px;
+ white-space:nowrap;text-align:center}
+#doorPrompt{position:absolute;bottom:105px;left:50%;transform:translateX(-50%);
+ text-align:center;display:none;width:90%;pointer-events:auto}
+#doorPrompt p{color:#f9e9c6;font:12px Arial,sans-serif;letter-spacing:1.5px;
+ text-shadow:0 2px 8px #000;margin:0 0 12px}
+#openDoor{animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 35px #f4d17b99;transform:scale(1.04)}}
+#joystick{position:absolute;bottom:22px;left:24px;width:105px;height:105px;
+ border-radius:50%;border:1px solid #ffffff55;background:#ffffff12;pointer-events:auto;
+ touch-action:none}
+#stick{position:absolute;left:32px;top:32px;width:40px;height:40px;border-radius:50%;
+ background:#e7c77cbb;border:1px solid #fff4}
+#lookHelp{position:absolute;bottom:38px;right:20px;color:#ffffff99;
+ font:10px Arial,sans-serif;letter-spacing:1px;text-align:center}
 
-.ornament{
- color:#d8bd81;font-size:22px;letter-spacing:13px;
- margin-bottom:15px;animation:fadeUp 1.5s both;
-}
-.intro-content{position:relative;z-index:2;width:100%;padding:20px}
-.eyebrow{
- font-family:Arial,sans-serif;font-size:10px;
- letter-spacing:5px;color:#d8bd81;
- text-transform:uppercase;margin-bottom:15px;
- animation:fadeUp 1.5s .2s both;
-}
-#intro h1{
- font-size:clamp(39px,10vw,65px);font-weight:normal;
- line-height:1.1;margin:0;color:#f3dfb3;
- text-shadow:0 0 30px #e8c47744;
- animation:fadeUp 1.5s .4s both;
-}
-.intro-subtitle{
- font-size:15px;line-height:1.8;
- color:#d7d2c1;margin:18px auto 0;
- max-width:310px;animation:fadeUp 1.5s .7s both;
-}
-.gold-line{
- width:65px;height:1px;background:#c9aa6c;
- margin:24px auto;animation:fadeUp 1.5s .8s both;
-}
+/* WELCOME */
+#welcome{position:fixed;inset:0;z-index:10;display:none;align-items:center;
+ justify-content:center;padding:25px;text-align:center;
+ background:radial-gradient(ellipse at center,#315c48f2,#071b17f7);
+ color:#f7e9c6;opacity:0;transition:opacity 1.2s}
+# welcome{}
+#welcome.show{display:flex;opacity:1}
+.welcome-card{max-width:470px;width:100%;padding:35px 24px;border:1px solid #d9b66a88;
+ background:#092019bb;box-shadow:0 0 55px #0008;border-radius:5px;position:relative}
+.welcome-card:before,.welcome-card:after{content:"✦";position:absolute;color:#e5c477;font-size:22px}
+.welcome-card:before{top:12px;left:15px}.welcome-card:after{bottom:12px;right:15px}
+.welcome-small{font:10px Arial,sans-serif;letter-spacing:5px;color:#d8bb78;margin-bottom:22px}
+.welcome-title{font-size:clamp(40px,10vw,58px);font-weight:normal;margin:0 0 20px;
+ animation:rise 1s both}
+.welcome-copy{font-size:16px;line-height:1.9;color:#eee2c9;margin:0 auto 25px;
+ animation:rise 1.7s both}
+.welcome-heart{font-size:25px;margin-bottom:24px;animation:heartbeat 1.5s infinite}
+#enterHouse{animation:rise 2.2s both}
+@keyframes heartbeat{50%{transform:scale(1.2)}}
 
-/* CSS HOUSE ILLUSTRATION */
-.house-art{
- width:260px;height:185px;margin:8px auto 25px;
- position:relative;animation:houseFloat 5s ease-in-out infinite;
-}
-.house-roof{
- position:absolute;top:12px;left:34px;width:192px;height:100px;
- background:#40574a;transform:rotate(45deg) skew(-8deg,-8deg);
- border:2px solid #c4a46a;box-shadow:0 0 28px #d7b46c22;
-}
-.house-front{
- position:absolute;top:70px;left:38px;width:184px;height:108px;
- background:linear-gradient(145deg,#586b57,#263c32);
- border:2px solid #b89a62;
- box-shadow:0 0 30px #0008;
-}
-.house-door{
- position:absolute;bottom:0;left:77px;width:40px;height:78px;
- background:linear-gradient(90deg,#593b27,#875b37);
- border:2px solid #d1b578;border-bottom:0;
- border-radius:20px 20px 0 0;
-}
-.house-door:after{
- content:"";position:absolute;right:6px;top:39px;
- width:5px;height:5px;border-radius:50%;background:#e9cf8b;
-}
-.house-window{
- position:absolute;top:30px;width:35px;height:38px;
- background:#ffcf79;box-shadow:0 0 25px #ffc45b;
- border:3px solid #a88c5b;
-}
-.house-window.left{left:15px}
-.house-window.right{right:15px}
-.house-window:after{
- content:"";position:absolute;left:50%;top:0;bottom:0;
- width:2px;background:#866b43;
-}
-.house-step{
- position:absolute;bottom:-8px;left:62px;width:120px;height:9px;
- background:#b19a73;border:1px solid #e0c48b;
-}
-.house-ground{
- position:absolute;bottom:-14px;left:0;width:260px;height:12px;
- border-radius:50%;background:#d6b87522;
- filter:blur(5px);
-}
-.house-light{
- position:absolute;width:7px;height:7px;background:#f7d68f;
- border-radius:50%;box-shadow:0 0 16px 5px #f2c66c;
- animation:twinkle 2s infinite alternate;
-}
-.light1{top:15px;left:15px}
-.light2{top:35px;right:10px;animation-delay:.8s}
-.light3{bottom:10px;left:35px;animation-delay:1.2s}
-.light4{bottom:35px;right:22px;animation-delay:.4s}
-
-#enter{
- position:relative;overflow:hidden;
- background:linear-gradient(110deg,#b99a5f,#f0d69c,#b99a5f);
- color:#17241c;border:0;border-radius:40px;
- padding:17px 34px;font-size:12px;
- letter-spacing:3px;font-weight:bold;
- box-shadow:0 0 25px #d8b66a55;
- animation:fadeUp 1.5s 1s both,buttonGlow 2.5s 2s infinite;
-}
-#enter:before{
- content:"";position:absolute;top:0;left:-100%;
- width:60%;height:100%;
- background:linear-gradient(90deg,transparent,#ffffff99,transparent);
- transform:skewX(-25deg);animation:shine 4s 2s infinite;
-}
-#enter:active{transform:scale(.94)}
-.intro-footer{
- color:#bba77d;font-size:11px;
- letter-spacing:2px;margin-top:28px;
- animation:fadeUp 1.5s 1.3s both;
-}
-
-/* PARTICLES */
-.particle{
- position:absolute;bottom:-20px;border-radius:50%;
- background:#f3d18b;box-shadow:0 0 12px #f3d18b;
- pointer-events:none;animation:rise linear infinite;
-}
-@keyframes rise{
- 0%{transform:translateY(0) translateX(0);opacity:0}
- 15%{opacity:.8}
- 85%{opacity:.6}
- 100%{transform:translateY(-110vh) translateX(45px);opacity:0}
-}
-@keyframes twinkle{from{opacity:.4}to{opacity:1}}
-@keyframes houseFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
-@keyframes buttonGlow{0%,100%{box-shadow:0 0 18px #d8b66a44}50%{box-shadow:0 0 32px #f0d69c99}}
-@keyframes shine{0%,65%{left:-100%}85%,100%{left:150%}}
-
-/* GAME CONTROLS */
-#hint{
- position:fixed;bottom:25px;left:0;right:0;
- text-align:center;color:#f5dfb7;font-size:13px;
- text-shadow:0 2px 5px #000;pointer-events:none;z-index:2;
- padding:0 15px;
-}
-#joy{
- position:fixed;bottom:45px;left:25px;
- width:110px;height:110px;border-radius:50%;
- background:#ffffff20;border:1px solid #ffffff50;
- display:none;touch-action:none;z-index:3;
-}
-#stick{
- position:absolute;width:43px;height:43px;
- left:32px;top:32px;border-radius:50%;
- background:#f0d7a4bb;
-}
-#message{
- display:none;position:fixed;z-index:8;inset:0;
- background:#0b100eeb;color:#f5e4c1;
- align-items:center;justify-content:center;
- text-align:center;padding:30px;flex-direction:column;
-}
-#message h2{font-size:35px;font-weight:normal}
-#message p{line-height:1.9;max-width:340px}
-#inside{
- padding:14px 25px;border-radius:30px;
- background:#d9bd84;border:0;color:#182018;
- letter-spacing:1px;
-}
-#door-tip{
- position:fixed;top:18px;left:0;right:0;
- text-align:center;color:#f5dfb7;font-size:12px;
- pointer-events:none;z-index:2;
-}
+/* NEXT STAGE */
+#nextStage{position:fixed;inset:0;z-index:12;display:none;align-items:center;
+ justify-content:center;text-align:center;padding:25px;
+ background:radial-gradient(ellipse at center,#315c48,#071b17);color:#f7e9c6}
+.next-card{max-width:420px;border:1px solid #d9b66a88;padding:35px 25px;background:#092019bb}
+.next-card h2{font-size:34px;font-weight:normal}
+.next-card p{line-height:1.8;color:#e8dcc3}
+#backButton{margin-top:15px}
 </style>
 </head>
 
 <body>
-<div id="scene"></div>
 
-<!-- BEAUTIFUL INTRO -->
 <div id="intro">
+ <div class="firefly" style="left:15%;top:20%"></div>
+ <div class="firefly" style="left:80%;top:25%;animation-delay:2s"></div>
+ <div class="firefly" style="left:25%;top:75%;animation-delay:3s"></div>
+ <div class="firefly" style="left:85%;top:70%;animation-delay:1s"></div>
+
  <div class="intro-content">
-  <div class="ornament">✦ &nbsp; ✧ &nbsp; ✦</div>
-  <div class="eyebrow">A little place made with love</div>
-
-  <h1>A Home<br>Called Family</h1>
-
-  <div class="gold-line"></div>
-
-  <p class="intro-subtitle">
-   Some places are made of bricks.<br>
-   This one is made of memories.
-  </p>
-
+  <div class="eyebrow">A PLACE FILLED WITH LOVE</div>
   <div class="house-art">
    <div class="house-roof"></div>
-   <div class="house-front">
-    <div class="house-window left"></div>
-    <div class="house-window right"></div>
-    <div class="house-door"></div>
-    <div class="house-step"></div>
-   </div>
-   <div class="house-ground"></div>
-   <div class="house-light light1"></div>
-   <div class="house-light light2"></div>
-   <div class="house-light light3"></div>
-   <div class="house-light light4"></div>
+   <div class="house-body"></div>
+   <div class="house-window left"></div>
+   <div class="house-window right"></div>
+   <div class="house-door"></div>
   </div>
-
-  <button id="enter">✧ &nbsp; ENTER OUR HOME &nbsp; ✧</button>
-
-  <div class="intro-footer">MADE WITH LOVE ❤️</div>
+  <h1 class="intro-title">A Home Called<br>Family</h1>
+  <p class="intro-sub">Some places are made of bricks.<br>This one is made of memories.</p>
+  <button class="intro-button" id="startButton">ENTER OUR HOME&nbsp; ✦</button>
+  <div class="intro-footer">MADE WITH LOVE, FROM MY HEART</div>
  </div>
 </div>
 
-<div id="hint">Explore the garden and find the front door</div>
-<div id="door-tip"></div>
-<div id="joy"><div id="stick"></div></div>
+<div id="hud">
+ <div id="hint">Walk towards the front door</div>
+ <div id="doorPrompt">
+  <p>Someone special is waiting inside...</p>
+  <button class="gold-button" id="openDoor">✦ &nbsp; OPEN DOOR &nbsp; ✦</button>
+ </div>
+ <div id="joystick"><div id="stick"></div></div>
+ <div id="lookHelp">DRAG TO<br>LOOK AROUND</div>
+</div>
 
-<div id="message">
- <div style="font-size:40px">❤️</div>
- <h2>Welcome Home</h2>
- <p>
-  Every corner of this house holds a little piece of my heart.
-  <br><br>
-  Come inside. There are memories waiting for you.
- </p>
- <button id="inside">CONTINUE</button>
+<div id="welcome">
+ <div class="welcome-card">
+  <div class="welcome-small">YOU ARE HOME</div>
+  <h1 class="welcome-title">Welcome Home</h1>
+  <p class="welcome-copy">
+   Every home has a story...<br>
+   And this one is filled with memories, laughter, love and the people who mean everything to me.<br><br>
+   Come in. You're part of this story.
+  </p>
+  <div class="welcome-heart">❤️</div>
+  <button class="gold-button" id="enterHouse">ENTER THE HOUSE &nbsp; →</button>
+ </div>
+</div>
+
+<div id="nextStage">
+ <div class="next-card">
+  <div class="welcome-small">BEHIND THIS DOOR</div>
+  <h2>The memories await...</h2>
+  <p>
+   A special place is being prepared here — a hall filled with family photographs,
+   precious memories and little surprises for everyone.
+  </p>
+  <p><em>Our family story is just beginning. ❤️</em></p>
+  <button class="gold-button" id="backButton">BACK TO THE GARDEN</button>
+ </div>
 </div>
 
 <script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}
+{
+ "imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+ }
+}
 </script>
 
 <script type="module">
 import * as THREE from "three";
 
-/* INTRO PARTICLES */
-const intro=document.getElementById("intro");
-for(let i=0;i<35;i++){
- const p=document.createElement("div");
- p.className="particle";
- const size=2+Math.random()*4;
- p.style.width=size+"px";
- p.style.height=size+"px";
- p.style.left=Math.random()*100+"%";
- p.style.animationDuration=(7+Math.random()*10)+"s";
- p.style.animationDelay=(-Math.random()*12)+"s";
- intro.appendChild(p);
-}
-
-/* THREE.JS WORLD */
 const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x101a27);
-scene.fog=new THREE.Fog(0x101a27,24,65);
+scene.background=new THREE.Color(0x091a17);
+scene.fog=new THREE.Fog(0x091a17,18,48);
 
-const camera=new THREE.PerspectiveCamera(
- 65,innerWidth/innerHeight,.1,100
-);
-camera.position.set(0,2.3,10);
+const camera=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,.1,100);
+camera.position.set(0,1.65,9);
+camera.rotation.order="YXZ";
 
 const renderer=new THREE.WebGLRenderer({antialias:true});
 renderer.setSize(innerWidth,innerHeight);
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure=1.25;
-document.getElementById("scene").appendChild(renderer.domElement);
+document.body.appendChild(renderer.domElement);
 
-scene.add(new THREE.HemisphereLight(0xb7c9ed,0x29331f,2));
-
-const moon=new THREE.DirectionalLight(0xc8d9ff,2);
-moon.position.set(-8,14,7);
+scene.add(new THREE.HemisphereLight(0xc9dfd2,0x253020,1.6));
+const moon=new THREE.DirectionalLight(0xc9d8ff,1.5);
+moon.position.set(-5,9,7);
 moon.castShadow=true;
 scene.add(moon);
 
-function mat(color,roughness=.85){
+const warmLight=new THREE.PointLight(0xffbd60,0,12);
+warmLight.position.set(0,2,0.5);
+scene.add(warmLight);
+
+function material(color,roughness=.8){
  return new THREE.MeshStandardMaterial({color,roughness});
 }
-function box(x,y,z,w,h,d,m){
- const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);
- o.position.set(x,y,z);
- o.castShadow=true;o.receiveShadow=true;
- scene.add(o);return o;
-}
-function cylinder(x,y,z,r,h,m){
- const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,12),m);
- o.position.set(x,y,z);o.castShadow=true;
- scene.add(o);return o;
+function box(w,h,d,x,y,z,mat){
+ const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+ m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m;
 }
 
 /* GROUND AND PATH */
-box(0,-.22,0,60,.4,60,mat(0x24332a));
-const path=mat(0x8b816e);
-for(let i=0;i<9;i++){
- box(0,.015,5.2-i*.95,2.4,.08,.75,path);
-}
+box(100,.2,100,0,-.15,0,material(0x203b2b));
+box(2.3,.08,12,0,-.02,5,material(0x927d60));
 
 /* HOUSE */
-const wall=mat(0xb6a78d);
-const roof=mat(0x34453d);
-const wood=mat(0x57351f);
-const glass=new THREE.MeshStandardMaterial({
- color:0xf4c879,
- emissive:0xffa83c,
- emissiveIntensity:1.5
-});
+const wall=material(0xcbb58e),trim=material(0x76502f),roofMat=material(0x392c25);
+box(9,5,6,0,2.5,-2.7,wall);
 
-box(0,2,-4,12,4,.5,wall);
-box(-5.75,2,-1.5,.5,4,5,wall);
-box(5.75,2,-1.5,.5,4,5,wall);
-box(0,4.15,-1.5,12,.35,5.5,roof);
+/* FRONT WALL SECTIONS CREATE A DOOR OPENING */
+box(2.85,4.5,.3,-3.075,2.25,.35,wall);
+box(2.85,4.5,.3,3.075,2.25,.35,wall);
+box(3.3,1.3,.3,0,4.85,.35,wall);
 
-const roofShape=new THREE.Shape();
-roofShape.moveTo(-6,0);
-roofShape.lineTo(0,2.8);
-roofShape.lineTo(6,0);
-roofShape.closePath();
+/* ROOF */
+const roof=new THREE.Mesh(new THREE.ConeGeometry(7,3.1,4),roofMat);
+roof.position.set(0,6.3,-2.7);
+roof.rotation.y=Math.PI/4;
+roof.scale.set(1,.8,.8);
+roof.castShadow=true;scene.add(roof);
 
-const roofGeo=new THREE.ExtrudeGeometry(roofShape,{
- depth:5.8,bevelEnabled:false
-});
-const roofMesh=new THREE.Mesh(roofGeo,roof);
-roofMesh.position.set(0,4.3,1.4);
-scene.add(roofMesh);
+/* DOOR WITH HINGE */
+const doorPivot=new THREE.Group();
+doorPivot.position.set(-1.05,.05,.12);
+scene.add(doorPivot);
+const door=box(2.1,3.9,.22,0,1.95,0,trim);
+door.position.set(1.05,1.95,0);
+door.parent=doorPivot;
+const knob=new THREE.Mesh(new THREE.SphereGeometry(.075,16,12),material(0xe7bd68,.3));
+knob.position.set(1.82,1.85,.15);
+doorPivot.add(knob);
+
+/* DOOR FRAME */
+box(.18,4.2,.38,-1.12,2.05,.4,trim);
+box(.18,4.2,.38,1.12,2.05,.4,trim);
+box(2.4,.2,.4,0,4.15,.4,trim);
 
 /* WINDOWS */
-for(const x of [-4.1,4.1]){
- box(x,2.5,-3.69,1.7,1.6,.12,glass);
- box(x,2.5,-3.59,.09,1.7,.1,wood);
- box(x,2.5,-3.58,1.8,.09,.1,wood);
+function windowLight(x){
+ box(1.15,1.4,.12,x,2.7,.2,material(0xffd88b,.3));
+ box(1.3,.12,.2,x,2.7,.32,trim);
+ box(.12,1.5,.2,x,2.7,.32,trim);
+ const light=new THREE.PointLight(0xffc86f,2,5);
+ light.position.set(x,2.7,.7);scene.add(light);
 }
+windowLight(-3);windowLight(3);
 
 /* PORCH */
-box(0,.1,-3,4,.2,2.2,mat(0x71634e));
+box(4,.2,2,0,-.02,1.3,material(0x75563a));
+for(let x of [-1.8,1.8])box(.18,3,.18,x,1.5,1.8,trim);
 
-for(const x of [-1.8,1.8]){
- cylinder(x,1,-3,.14,2,mat(0xe0d4bd));
- cylinder(x,2,-3,.24,.18,mat(0xd3bd8e));
+/* TREES */
+function tree(x,z){
+ const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.15,.22,2,8),material(0x60412a));
+ trunk.position.set(x,1,z);trunk.castShadow=true;scene.add(trunk);
+ for(let i=0;i<3;i++){
+  const leaves=new THREE.Mesh(new THREE.SphereGeometry(1.1-i*.12,10,8),
+   material(i%2?0x245237:0x315d3e));
+  leaves.position.set(x,2.2+i*.65,z);leaves.scale.set(1.2,.9,1.1);
+  leaves.castShadow=true;scene.add(leaves);
+ }
 }
+tree(-7,-1);tree(7,-2);tree(-6,6);tree(6,7);
 
-/* DOOR */
-box(0,1.45,-3.66,2.15,2.95,.25,wood);
-box(0,1.42,-3.49,1.8,2.8,.1,mat(0x33271f));
-
-const pivot=new THREE.Group();
-pivot.position.set(-.87,0,-3.35);
-scene.add(pivot);
-
-const door=new THREE.Mesh(
- new THREE.BoxGeometry(1.7,2.7,.16),
- mat(0x704528)
-);
-door.position.set(.85,1.4,0);
-door.castShadow=true;
-pivot.add(door);
-
-const panelMat=mat(0x95633b);
-for(const y of [.65,2.05]){
- const panel=new THREE.Mesh(
-  new THREE.BoxGeometry(.95,.75,.05),panelMat
- );
- panel.position.set(.85,y,.105);
- pivot.add(panel);
-}
-
-const knob=new THREE.Mesh(
- new THREE.SphereGeometry(.09,16,12),
- mat(0xd7b45e)
-);
-knob.position.set(1.52,1.4,.17);
-pivot.add(knob);
-
-/* LIGHTS */
-const lamp=new THREE.PointLight(0xffc36c,35,10);
-lamp.position.set(0,3,-2.5);
-scene.add(lamp);
-
-/* GARDEN TREES */
-const green=mat(0x304d37);
-for(let i=0;i<12;i++){
- const x=(i%2===0?-1:1)*(8+Math.random()*7);
- const z=-7+Math.random()*19;
- cylinder(x,1,z,.22,2,wood);
-
- const crown=new THREE.Mesh(
-  new THREE.SphereGeometry(1.35,12,10),green
- );
- crown.position.set(x,2.5,z);
- crown.scale.y=1.25;
- crown.castShadow=true;
- scene.add(crown);
-}
-
-/* GARDEN LAMPS */
-for(let i=0;i<7;i++){
- const x=i%2===0?-2.1:2.1;
- const z=4-i*1.1;
- cylinder(x,.35,z,.1,.7,mat(0x514735));
-
- const glow=new THREE.PointLight(0xffc77c,5,4);
- glow.position.set(x,.9,z);
- scene.add(glow);
-
- const bulb=new THREE.Mesh(
-  new THREE.SphereGeometry(.12,12,12),glass
- );
- bulb.position.set(x,.9,z);
- scene.add(bulb);
+/* GARDEN LIGHTS */
+for(let x of [-3.5,3.5]){
+ const lamp=box(.12,.8,.12,x,.4,4,material(0x80613c));
+ const glow=new THREE.PointLight(0xffd28a,1.8,5);
+ glow.position.set(x,1,4);scene.add(glow);
+ const bulb=new THREE.Mesh(new THREE.SphereGeometry(.12,12,12),
+  new THREE.MeshBasicMaterial({color:0xffe3a1}));
+ bulb.position.set(x,.95,4);scene.add(bulb);
 }
 
 /* STARS */
-for(let i=0;i<130;i++){
- const star=new THREE.Mesh(
-  new THREE.SphereGeometry(.035,6,6),
-  new THREE.MeshBasicMaterial({color:0xffe9bc})
- );
- star.position.set(
-  (Math.random()-.5)*55,
-  5+Math.random()*18,
-  (Math.random()-.5)*40-8
- );
- scene.add(star);
+const starGeo=new THREE.BufferGeometry();
+const starPositions=[];
+for(let i=0;i<250;i++){
+ starPositions.push((Math.random()-.5)*70,Math.random()*25+3,(Math.random()-.5)*70);
 }
+starGeo.setAttribute("position",new THREE.Float32BufferAttribute(starPositions,3));
+const stars=new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xffe7b0,size:.09}));
+scene.add(stars);
 
-/* CONTROLS */
-let started=false;
-let opening=false;
-let move={x:0,y:0};
-let yaw=0,pitch=-.08;
-let dragging=false,lastX=0,lastY=0;
-let joyId=null;
-
-const joy=document.getElementById("joy");
-const stick=document.getElementById("stick");
-
-function distanceToDoor(){
- return Math.hypot(
-  camera.position.x,camera.position.z+3.3
- );
-}
-
-function openDoor(){
- if(!started||opening)return;
- if(distanceToDoor()>4.2){
-  document.getElementById("hint").textContent=
-   "Walk closer to the front door first";
-  return;
- }
- opening=true;
-}
-
-function animateDoor(){
- if(!opening)return;
- pivot.rotation.y=THREE.MathUtils.lerp(
-  pivot.rotation.y,-1.65,.07
- );
- if(pivot.rotation.y<-.95){
-  opening=false;
-  document.getElementById("message").style.display="flex";
- }
-}
-
-function updateCamera(){
- const forward=new THREE.Vector3(
-  -Math.sin(yaw),0,-Math.cos(yaw)
- );
- const right=new THREE.Vector3(
-  Math.cos(yaw),0,-Math.sin(yaw)
- );
- camera.position.addScaledVector(forward,move.y*.09);
- camera.position.addScaledVector(right,move.x*.09);
- camera.position.x=THREE.MathUtils.clamp(
-  camera.position.x,-16,16
- );
- camera.position.z=THREE.MathUtils.clamp(
-  camera.position.z,-18,16
- );
- camera.position.y=2.3;
- camera.rotation.order="YXZ";
- camera.rotation.y=yaw;
- camera.rotation.x=pitch;
-}
-
-/* ENTER THE WORLD */
-document.getElementById("enter").onclick=()=>{
- if(started)return;
- started=true;
- document.getElementById("enter").textContent="WELCOME HOME ❤️";
- setTimeout(()=>{
-  intro.classList.add("leaving");
-  joy.style.display="block";
-  document.getElementById("hint").textContent=
-   "Explore the garden and find the front door";
- },500);
-};
-
-/* CONTINUE AFTER OPENING DOOR */
-document.getElementById("inside").onclick=()=>{
- document.getElementById("message").style.display="none";
- document.getElementById("hint").textContent=
-  "This is just the beginning... Your family memories are waiting inside ❤️";
-};
-
-/* TAP DOOR */
-renderer.domElement.addEventListener("click",e=>{
- if(!started)return;
- const ray=new THREE.Raycaster();
- const mouse=new THREE.Vector2(
-  (e.clientX/innerWidth)*2-1,
-  -(e.clientY/innerHeight)*2+1
- );
- ray.setFromCamera(mouse,camera);
- const hits=ray.intersectObject(door);
- if(hits.length)openDoor();
-});
-
-/* KEYBOARD */
+/* WALKING AND LOOKING */
+let yaw=0,pitch=0;
+let moving=false,doorOpening=false,doorOpened=false,welcomeShown=false;
+let cameraPush=0;
 const keys={};
-addEventListener("keydown",e=>{
- keys[e.key.toLowerCase()]=true;
-});
-addEventListener("keyup",e=>{
- keys[e.key.toLowerCase()]=false;
-});
+const joystick={x:0,y:0};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
-/* MOBILE JOYSTICK */
-joy.addEventListener("touchstart",e=>{
- e.preventDefault();
- joyId=e.changedTouches[0].identifier;
-},{passive:false});
+addEventListener("keydown",e=>keys[e.key.toLowerCase()]=true);
+addEventListener("keyup",e=>keys[e.key.toLowerCase()]=false);
 
-joy.addEventListener("touchmove",e=>{
- e.preventDefault();
- for(const t of e.changedTouches){
-  if(t.identifier===joyId){
-   const r=joy.getBoundingClientRect();
-   const dx=t.clientX-(r.left+r.width/2);
-   const dy=t.clientY-(r.top+r.height/2);
-   const len=Math.min(34,Math.hypot(dx,dy));
-   const a=Math.atan2(dy,dx);
-
-   stick.style.transform=
-    `translate(${Math.cos(a)*len}px,${Math.sin(a)*len}px)`;
-
-   move.x=Math.cos(a)*len/34;
-   move.y=-Math.sin(a)*len/34;
-  }
- }
-},{passive:false});
-
-function endJoy(e){
- for(const t of e.changedTouches){
-  if(t.identifier===joyId){
-   joyId=null;
-   move.x=0;move.y=0;
-   stick.style.transform="";
-  }
- }
+const joy=document.getElementById("joystick");
+const stick=document.getElementById("stick");
+let joyActive=false;
+function joyMove(e){
+ const r=joy.getBoundingClientRect();
+ const cx=r.left+r.width/2,cy=r.top+r.height/2;
+ const dx=e.clientX-cx,dy=e.clientY-cy;
+ const len=Math.hypot(dx,dy),max=35;
+ const scale=len>max?max/len:1;
+ const x=dx*scale,y=dy*scale;
+ stick.style.transform=`translate(${x}px,${y}px)`;
+ joystick.x=x/max;joystick.y=y/max;
 }
-joy.addEventListener("touchend",endJoy);
-joy.addEventListener("touchcancel",endJoy);
+joy.addEventListener("pointerdown",e=>{joyActive=true;joy.setPointerCapture(e.pointerId);joyMove(e)});
+joy.addEventListener("pointermove",e=>{if(joyActive)joyMove(e)});
+function resetJoy(){joyActive=false;joystick.x=0;joystick.y=0;stick.style.transform="translate(0,0)"}
+joy.addEventListener("pointerup",resetJoy);
+joy.addEventListener("pointercancel",resetJoy);
 
-/* LOOK AROUND */
+let lookActive=false,lastX=0,lastY=0;
 renderer.domElement.addEventListener("pointerdown",e=>{
- if(!started)return;
- dragging=true;
- lastX=e.clientX;
- lastY=e.clientY;
+ if(e.pointerType==="mouse"||e.clientX>innerWidth*.42){
+  lookActive=true;lastX=e.clientX;lastY=e.clientY;
+  renderer.domElement.setPointerCapture(e.pointerId);
+ }
 });
-addEventListener("pointerup",()=>dragging=false);
+renderer.domElement.addEventListener("pointermove",e=>{
+ if(!lookActive)return;
+ const dx=e.clientX-lastX,dy=e.clientY-lastY;
+ lastX=e.clientX;lastY=e.clientY;
+ yaw-=dx*.004;pitch=clamp(pitch-dy*.003,-.65,.65);
+});
+renderer.domElement.addEventListener("pointerup",()=>lookActive=false);
+renderer.domElement.addEventListener("pointercancel",()=>lookActive=false);
 
-addEventListener("pointermove",e=>{
- if(!dragging)return;
- yaw-=(e.clientX-lastX)*.004;
- pitch=THREE.MathUtils.clamp(
-  pitch-(e.clientY-lastY)*.003,-.65,.55
- );
- lastX=e.clientX;
- lastY=e.clientY;
+/* UI */
+const intro=document.getElementById("intro");
+const hud=document.getElementById("hud");
+const prompt=document.getElementById("doorPrompt");
+const welcome=document.getElementById("welcome");
+const nextStage=document.getElementById("nextStage");
+const hint=document.getElementById("hint");
+
+document.getElementById("startButton").addEventListener("click",()=>{
+ intro.classList.add("hide");
+ hud.style.display="block";
+ hint.textContent="Walk towards the front door";
 });
 
-/* ANIMATION */
+document.getElementById("openDoor").addEventListener("click",()=>{
+ if(doorOpened||doorOpening)return;
+ doorOpening=true;
+ prompt.style.display="none";
+ hint.textContent="A warm welcome awaits...";
+});
+
+/* DOOR OPENING CINEMATIC */
+let doorProgress=0;
+function showWelcome(){
+ if(welcomeShown)return;
+ welcomeShown=true;
+ setTimeout(()=>{
+  welcome.style.display="flex";
+  requestAnimationFrame(()=>welcome.classList.add("show"));
+  hud.style.display="none";
+ },900);
+}
+
+document.getElementById("enterHouse").addEventListener("click",()=>{
+ welcome.classList.remove("show");
+ setTimeout(()=>{
+  welcome.style.display="none";
+  nextStage.style.display="flex";
+ },900);
+});
+
+document.getElementById("backButton").addEventListener("click",()=>{
+ nextStage.style.display="none";
+ hud.style.display="block";
+ camera.position.set(0,1.65,5);
+ yaw=0;pitch=0;
+ doorPivot.rotation.y=0;doorProgress=0;
+ doorOpened=false;doorOpening=false;welcomeShown=false;
+ warmLight.intensity=0;
+ prompt.style.display="none";
+ hint.textContent="Walk towards the front door";
+});
+
+const clock=new THREE.Clock();
+
 function animate(){
  requestAnimationFrame(animate);
+ const dt=Math.min(clock.getDelta(),.05);
 
- if(started){
-  if(keys.w||keys.arrowup)move.y=1;
-  else if(keys.s||keys.arrowdown)move.y=-1;
-  else if(joyId===null)move.y=0;
-
-  if(keys.a||keys.arrowleft)move.x=-1;
-  else if(keys.d||keys.arrowright)move.x=1;
-  else if(joyId===null)move.x=0;
-
-  updateCamera();
-  animateDoor();
+ if(!intro.classList.contains("hide")||nextStage.style.display==="flex"){
+  renderer.render(scene,camera);return;
  }
+
+ if(!welcomeShown){
+  camera.rotation.set(pitch,yaw,0,"YXZ");
+
+  if(!doorOpening){
+   let forward=0,side=0;
+   if(keys["w"]||keys["arrowup"])forward=1;
+   if(keys["s"]||keys["arrowdown"])forward=-1;
+   if(keys["a"]||keys["arrowleft"])side=-1;
+   if(keys["d"]||keys["arrowright"])side=1;
+
+   forward+=-joystick.y;
+   side+=joystick.x;
+   const length=Math.hypot(forward,side);
+   if(length>1){forward/=length;side/=length}
+
+   const speed=3.1*dt;
+   const fx=-Math.sin(yaw),fz=-Math.cos(yaw);
+   const rx=Math.cos(yaw),rz=-Math.sin(yaw);
+   camera.position.x+= (fx*forward+rx*side)*speed;
+   camera.position.z+= (fz*forward+rz*side)*speed;
+
+   camera.position.x=clamp(camera.position.x,-10,10);
+   camera.position.z=clamp(camera.position.z,-12,10);
+   camera.position.y=1.65;
+
+   const distance=Math.hypot(camera.position.x,camera.position.z-.4);
+   if(distance<3.6){
+    prompt.style.display="block";
+    hint.textContent="You're at the front door";
+   }else{
+    prompt.style.display="none";
+    hint.textContent="Walk towards the front door";
+   }
+  }else{
+   doorProgress=Math.min(1,doorProgress+dt*.55);
+   const eased=1-Math.pow(1-doorProgress,3);
+   doorPivot.rotation.y=-1.25*eased;
+   warmLight.intensity=5*eased;
+   cameraPush=eased;
+   camera.position.z=THREE.MathUtils.lerp(camera.position.z,1.3,dt*.5);
+   camera.position.x=THREE.MathUtils.lerp(camera.position.x,0,dt*.5);
+   if(doorProgress>=1){
+    doorOpening=false;doorOpened=true;
+    showWelcome();
+   }
+  }
+ }
+
  renderer.render(scene,camera);
 }
 animate();
 
-/* RESIZE */
 addEventListener("resize",()=>{
  camera.aspect=innerWidth/innerHeight;
  camera.updateProjectionMatrix();
@@ -631,5 +467,6 @@ addEventListener("resize",()=>{
 </script>
 </body>
 </html>
+
 
 
