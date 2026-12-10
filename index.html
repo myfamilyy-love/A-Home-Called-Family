@@ -4,106 +4,233 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#071b17">
+<meta name="theme-color" content="#f4eee3">
 <title>A Home Called Family ❤️</title>
 
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#071b17;font-family:Georgia,serif}
-canvas{display:block}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;
+background:#f4eee3;font-family:Georgia,serif}
+canvas{display:block;touch-action:none}
 button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+
+/* LIGHT COLOUR PALETTE */
+:root{
+ --cream:#f7f1e7;
+ --ivory:#fffaf1;
+ --beige:#e9ddca;
+ --gold:#c5a46a;
+ --gold-light:#ead5a6;
+ --brown:#79634b;
+ --ink:#514637;
+}
 
 /* INTRO */
 #intro{
- position:fixed;inset:0;z-index:20;display:flex;align-items:center;
- justify-content:center;text-align:center;overflow:hidden;
- background:radial-gradient(ellipse at 50% 42%,#245044 0%,#102c25 45%,#061511 100%);
- color:#f9e8b5;transition:opacity 1.3s ease,visibility 1.3s;
+ position:fixed;inset:0;z-index:20;
+ display:flex;align-items:center;justify-content:center;
+ text-align:center;overflow:hidden;
+ color:var(--ink);
+ background:
+ radial-gradient(ellipse at 50% 38%,#fffdf8 0%,#f5ead9 58%,#e9d9c2 100%);
+ transition:opacity 1.4s ease,visibility 1.4s;
 }
 #intro.hide{opacity:0;visibility:hidden;pointer-events:none}
-.intro-content{width:100%;padding:25px;position:relative;z-index:2}
-.eyebrow{font:11px Arial,sans-serif;letter-spacing:5px;color:#d5b66c;margin-bottom:20px}
-.intro-title{font-size:clamp(38px,9vw,65px);line-height:1.08;margin:0 auto 15px;
- text-shadow:0 0 30px #d9b66a55;animation:rise 1.4s both}
-.intro-sub{font-size:16px;line-height:1.7;color:#e7ddc4;max-width:330px;margin:0 auto 28px;
- animation:rise 1.8s both}
-.house-art{width:min(75vw,310px);height:190px;margin:0 auto 26px;position:relative;
- animation:float 4s ease-in-out infinite}
-.house-roof{position:absolute;left:8%;top:12%;width:84%;height:90px;
- background:linear-gradient(145deg,#a77a3e,#604323);clip-path:polygon(50% 0,100% 100%,0 100%);
- filter:drop-shadow(0 8px 8px #0008)}
-.house-body{position:absolute;left:18%;top:67px;width:64%;height:112px;
- background:linear-gradient(90deg,#d5b987,#f1d9a8,#c7a574);border:3px solid #9a7442}
-.house-door{position:absolute;left:42%;bottom:0;width:20%;height:78px;
- background:linear-gradient(90deg,#3b2418,#76502d);border:3px solid #a77d43;border-radius:4px 4px 0 0}
-.house-window{position:absolute;top:86px;width:35px;height:39px;background:#ffdb83;
- box-shadow:0 0 25px 8px #ffd77b88;border:4px solid #704b2a}
-.house-window.left{left:24%}.house-window.right{right:24%}
+.intro-content{width:100%;padding:20px;position:relative;z-index:2}
+.eyebrow{
+ font:10px Arial,sans-serif;letter-spacing:5px;
+ color:#a88a58;margin-bottom:16px;
+ animation:rise 1.2s both
+}
+.intro-title{
+ font-size:clamp(38px,9vw,65px);line-height:1.08;
+ font-weight:normal;margin:0 auto 13px;color:#796448;
+ animation:rise 1.5s both
+}
+.intro-sub{
+ font-size:15px;line-height:1.8;color:#887761;
+ max-width:330px;margin:0 auto 22px;
+ animation:rise 1.8s both
+}
+
+/* ILLUSTRATED HOUSE */
+.house-art{
+ width:min(75vw,310px);height:190px;
+ margin:0 auto 20px;position:relative;
+ animation:float 5s ease-in-out infinite;
+ filter:drop-shadow(0 12px 12px #8e785522)
+}
+.house-roof{
+ position:absolute;left:8%;top:12%;width:84%;height:90px;
+ background:linear-gradient(145deg,#d4bd95,#a88a60);
+ clip-path:polygon(50% 0,100% 100%,0 100%);
+}
+.house-body{
+ position:absolute;left:18%;top:67px;width:64%;height:112px;
+ background:linear-gradient(90deg,#e8d7b9,#fff3dc,#dfc9a6);
+ border:3px solid #b69a6a;
+}
+.house-door{
+ position:absolute;left:42%;bottom:0;width:20%;height:78px;
+ background:linear-gradient(90deg,#947454,#c5a77c);
+ border:3px solid #a88b5d;border-radius:4px 4px 0 0;
+}
+.house-window{
+ position:absolute;top:86px;width:35px;height:39px;
+ background:#fff0c8;box-shadow:0 0 23px 7px #f5d99a88;
+ border:4px solid #a58a61;
+}
+.house-window.left{left:24%}
+.house-window.right{right:24%}
+
 .intro-button,.gold-button{
- border:1px solid #e8c77e;color:#18271e;
- background:linear-gradient(120deg,#b78b45,#f5dfa0,#b78b45);
- padding:16px 30px;border-radius:40px;font:bold 12px Arial,sans-serif;
- letter-spacing:3px;box-shadow:0 0 25px #e6bd6b55;
- transition:transform .25s,box-shadow .25s;position:relative;overflow:hidden
+ border:1px solid #c5a46a;color:#665237;
+ background:linear-gradient(120deg,#d8bd88,#fff0cb,#d8bd88);
+ padding:16px 30px;border-radius:40px;
+ font:bold 11px Arial,sans-serif;letter-spacing:2.5px;
+ box-shadow:0 8px 25px #a58a4930;
+ transition:transform .3s,box-shadow .3s;
+ position:relative;overflow:hidden;
 }
 .intro-button:active,.gold-button:active{transform:scale(.96)}
-.intro-button:after{content:"";position:absolute;top:0;left:-100%;width:60%;height:100%;
- background:linear-gradient(90deg,transparent,#ffffff99,transparent);animation:shine 3s infinite}
-.intro-footer{font:10px Arial,sans-serif;letter-spacing:3px;color:#c9b98e;margin-top:30px}
-.firefly{position:absolute;width:4px;height:4px;border-radius:50%;background:#ffe7a3;
- box-shadow:0 0 13px 4px #ffe7a366;animation:fly 7s infinite ease-in-out}
-@keyframes rise{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+.intro-button:after,.gold-button:after{
+ content:"";position:absolute;top:0;left:-100%;width:60%;height:100%;
+ background:linear-gradient(90deg,transparent,#ffffffbb,transparent);
+ animation:shine 4s infinite
+}
+.intro-footer{
+ font:9px Arial,sans-serif;letter-spacing:3px;
+ color:#a28d6c;margin-top:25px
+}
+.firefly{
+ position:absolute;width:5px;height:5px;border-radius:50%;
+ background:#d7b66f;box-shadow:0 0 14px 5px #d7b66f44;
+ animation:fly 8s infinite ease-in-out
+}
+.decor{
+ position:absolute;width:180px;height:180px;border-radius:50%;
+ border:1px solid #d2b77c55;pointer-events:none;
+}
+.decor.one{top:-95px;left:-80px}
+.decor.two{bottom:-100px;right:-70px}
+
+@keyframes rise{
+ from{opacity:0;transform:translateY(25px)}
+ to{opacity:1;transform:translateY(0)}
+}
 @keyframes float{50%{transform:translateY(-9px)}}
 @keyframes shine{50%,100%{left:140%}}
-@keyframes fly{0%,100%{transform:translate(0,0);opacity:.2}50%{transform:translate(30px,-55px);opacity:1}}
+@keyframes fly{
+ 0%,100%{transform:translate(0,0);opacity:.2}
+ 50%{transform:translate(30px,-55px);opacity:1}
+}
+@keyframes pulse{
+ 50%{box-shadow:0 0 28px #d9bd7c99;transform:scale(1.04)}
+}
 
 /* WALKING UI */
-#hud{position:fixed;inset:0;z-index:4;pointer-events:none;display:none}
-#hint{position:absolute;top:18px;left:50%;transform:translateX(-50%);
- color:#f7e9c5;background:#071b17bb;border:1px solid #c9a65b66;
- border-radius:25px;padding:10px 17px;font:11px Arial,sans-serif;letter-spacing:1px;
- white-space:nowrap;text-align:center}
-#doorPrompt{position:absolute;bottom:105px;left:50%;transform:translateX(-50%);
- text-align:center;display:none;width:90%;pointer-events:auto}
-#doorPrompt p{color:#f9e9c6;font:12px Arial,sans-serif;letter-spacing:1.5px;
- text-shadow:0 2px 8px #000;margin:0 0 12px}
+#hud{
+ position:fixed;inset:0;z-index:4;
+ pointer-events:none;display:none
+}
+#hint{
+ position:absolute;top:18px;left:50%;transform:translateX(-50%);
+ color:#66563f;background:#fffaf0e8;
+ border:1px solid #c8aa75;border-radius:25px;
+ padding:10px 17px;font:11px Arial,sans-serif;
+ letter-spacing:.7px;white-space:nowrap;text-align:center;
+ box-shadow:0 3px 15px #594a301c
+}
+#doorPrompt{
+ position:absolute;bottom:115px;left:50%;
+ transform:translateX(-50%);text-align:center;
+ display:none;width:90%;pointer-events:auto
+}
+#doorPrompt p{
+ color:#fffaf0;font:12px Arial,sans-serif;
+ letter-spacing:1px;text-shadow:0 2px 8px #42331f;
+ margin:0 0 12px
+}
 #openDoor{animation:pulse 2s infinite}
-@keyframes pulse{50%{box-shadow:0 0 35px #f4d17b99;transform:scale(1.04)}}
-#joystick{position:absolute;bottom:22px;left:24px;width:105px;height:105px;
- border-radius:50%;border:1px solid #ffffff55;background:#ffffff12;pointer-events:auto;
- touch-action:none}
-#stick{position:absolute;left:32px;top:32px;width:40px;height:40px;border-radius:50%;
- background:#e7c77cbb;border:1px solid #fff4}
-#lookHelp{position:absolute;bottom:38px;right:20px;color:#ffffff99;
- font:10px Arial,sans-serif;letter-spacing:1px;text-align:center}
+#joystick{
+ position:absolute;bottom:22px;left:24px;
+ width:105px;height:105px;border-radius:50%;
+ border:1px solid #ffffffaa;background:#ffffff55;
+ pointer-events:auto;touch-action:none
+}
+#stick{
+ position:absolute;left:32px;top:32px;
+ width:40px;height:40px;border-radius:50%;
+ background:#e5cc96dd;border:1px solid #fff
+}
+#lookHelp{
+ position:absolute;bottom:38px;right:20px;
+ color:#ffffffcc;font:10px Arial,sans-serif;
+ letter-spacing:1px;text-align:center;
+ text-shadow:0 1px 5px #665
+}
 
 /* WELCOME */
-#welcome{position:fixed;inset:0;z-index:10;display:none;align-items:center;
- justify-content:center;padding:25px;text-align:center;
- background:radial-gradient(ellipse at center,#315c48f2,#071b17f7);
- color:#f7e9c6;opacity:0;transition:opacity 1.2s}
-# welcome{}
+#welcome{
+ position:fixed;inset:0;z-index:10;
+ display:none;align-items:center;justify-content:center;
+ padding:22px;text-align:center;
+ background:radial-gradient(ellipse at center,#fffaf0f5,#e9ddc9f8);
+ color:#69563e;opacity:0;transition:opacity 1.2s
+}
 #welcome.show{display:flex;opacity:1}
-.welcome-card{max-width:470px;width:100%;padding:35px 24px;border:1px solid #d9b66a88;
- background:#092019bb;box-shadow:0 0 55px #0008;border-radius:5px;position:relative}
-.welcome-card:before,.welcome-card:after{content:"✦";position:absolute;color:#e5c477;font-size:22px}
-.welcome-card:before{top:12px;left:15px}.welcome-card:after{bottom:12px;right:15px}
-.welcome-small{font:10px Arial,sans-serif;letter-spacing:5px;color:#d8bb78;margin-bottom:22px}
-.welcome-title{font-size:clamp(40px,10vw,58px);font-weight:normal;margin:0 0 20px;
- animation:rise 1s both}
-.welcome-copy{font-size:16px;line-height:1.9;color:#eee2c9;margin:0 auto 25px;
- animation:rise 1.7s both}
-.welcome-heart{font-size:25px;margin-bottom:24px;animation:heartbeat 1.5s infinite}
+.welcome-card{
+ max-width:470px;width:100%;padding:36px 24px;
+ border:1px solid #c8aa75;
+ background:#fffdf7ee;
+ box-shadow:0 15px 55px #7b69432a;
+ border-radius:7px;position:relative;
+ animation:cardIn 1s both
+}
+.welcome-card:before,.welcome-card:after{
+ content:"✦";position:absolute;color:#b9975c;font-size:22px
+}
+.welcome-card:before{top:12px;left:15px}
+.welcome-card:after{bottom:12px;right:15px}
+.welcome-small{
+ font:10px Arial,sans-serif;letter-spacing:5px;
+ color:#ae8d55;margin-bottom:22px
+}
+.welcome-title{
+ font-size:clamp(40px,10vw,58px);
+ font-weight:normal;margin:0 0 20px;color:#796348;
+ animation:rise 1s both
+}
+.welcome-copy{
+ font-size:15px;line-height:1.9;color:#81715b;
+ margin:0 auto 25px;animation:rise 1.7s both
+}
+.welcome-heart{
+ font-size:25px;margin-bottom:24px;
+ animation:heartbeat 1.6s infinite
+}
 #enterHouse{animation:rise 2.2s both}
 @keyframes heartbeat{50%{transform:scale(1.2)}}
+@keyframes cardIn{
+ from{opacity:0;transform:translateY(20px) scale(.97)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
 
-/* NEXT STAGE */
-#nextStage{position:fixed;inset:0;z-index:12;display:none;align-items:center;
- justify-content:center;text-align:center;padding:25px;
- background:radial-gradient(ellipse at center,#315c48,#071b17);color:#f7e9c6}
-.next-card{max-width:420px;border:1px solid #d9b66a88;padding:35px 25px;background:#092019bb}
+/* NEXT STAGE / FALLBACK */
+#nextStage{
+ position:fixed;inset:0;z-index:12;display:none;
+ align-items:center;justify-content:center;
+ text-align:center;padding:25px;
+ background:radial-gradient(ellipse at center,#fffaf0,#e9ddc9);
+ color:#69563e
+}
+.next-card{
+ max-width:420px;border:1px solid #c8aa75;
+ padding:35px 25px;background:#fffdf7;
+ box-shadow:0 12px 35px #6b573022
+}
 .next-card h2{font-size:34px;font-weight:normal}
-.next-card p{line-height:1.8;color:#e8dcc3}
+.next-card p{line-height:1.8;color:#81715b}
 #backButton{margin-top:15px}
 </style>
 </head>
@@ -111,6 +238,8 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
 <body>
 
 <div id="intro">
+ <div class="decor one"></div>
+ <div class="decor two"></div>
  <div class="firefly" style="left:15%;top:20%"></div>
  <div class="firefly" style="left:80%;top:25%;animation-delay:2s"></div>
  <div class="firefly" style="left:25%;top:75%;animation-delay:3s"></div>
@@ -160,10 +289,7 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
  <div class="next-card">
   <div class="welcome-small">BEHIND THIS DOOR</div>
   <h2>The memories await...</h2>
-  <p>
-   A special place is being prepared here — a hall filled with family photographs,
-   precious memories and little surprises for everyone.
-  </p>
+  <p>A special place is being prepared here — a hall filled with family photographs, precious memories and little surprises for everyone.</p>
   <p><em>Our family story is just beginning. ❤️</em></p>
   <button class="gold-button" id="backButton">BACK TO THE GARDEN</button>
  </div>
@@ -180,9 +306,10 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
 <script type="module">
 import * as THREE from "three";
 
+/* SCENE */
 const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x091a17);
-scene.fog=new THREE.Fog(0x091a17,18,48);
+scene.background=new THREE.Color(0xc9c0b1);
+scene.fog=new THREE.Fog(0xc9c0b1,24,58);
 
 const camera=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,.1,100);
 camera.position.set(0,1.65,9);
@@ -190,40 +317,47 @@ camera.rotation.order="YXZ";
 
 const renderer=new THREE.WebGLRenderer({antialias:true});
 renderer.setSize(innerWidth,innerHeight);
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure=1.25;
 document.body.appendChild(renderer.domElement);
 
-scene.add(new THREE.HemisphereLight(0xc9dfd2,0x253020,1.6));
-const moon=new THREE.DirectionalLight(0xc9d8ff,1.5);
-moon.position.set(-5,9,7);
-moon.castShadow=true;
-scene.add(moon);
+scene.add(new THREE.HemisphereLight(0xfff5df,0x887b67,2.0));
 
-const warmLight=new THREE.PointLight(0xffbd60,0,12);
-warmLight.position.set(0,2,0.5);
+const sunlight=new THREE.DirectionalLight(0xfff0d6,2.0);
+sunlight.position.set(-5,10,8);
+sunlight.castShadow=true;
+scene.add(sunlight);
+
+const warmLight=new THREE.PointLight(0xffd9a0,0,14);
+warmLight.position.set(0,2,.5);
 scene.add(warmLight);
 
+/* MATERIALS AND OBJECTS */
 function material(color,roughness=.8){
  return new THREE.MeshStandardMaterial({color,roughness});
 }
 function box(w,h,d,x,y,z,mat){
  const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
- m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m;
+ m.position.set(x,y,z);
+ m.castShadow=true;m.receiveShadow=true;
+ scene.add(m);return m;
 }
 
 /* GROUND AND PATH */
-box(100,.2,100,0,-.15,0,material(0x203b2b));
-box(2.3,.08,12,0,-.02,5,material(0x927d60));
+box(100,.2,100,0,-.15,0,material(0xb4a58d));
+box(2.3,.08,12,0,-.02,5,material(0xd8c8ad));
 
-/* HOUSE */
-const wall=material(0xcbb58e),trim=material(0x76502f),roofMat=material(0x392c25);
+/* HOUSE EXTERIOR */
+const wall=material(0xe6d6bc);
+const trim=material(0x947653);
+const roofMat=material(0x82705b);
+
 box(9,5,6,0,2.5,-2.7,wall);
 
-/* FRONT WALL SECTIONS CREATE A DOOR OPENING */
+/* FRONT WALL SECTIONS */
 box(2.85,4.5,.3,-3.075,2.25,.35,wall);
 box(2.85,4.5,.3,3.075,2.25,.35,wall);
 box(3.3,1.3,.3,0,4.85,.35,wall);
@@ -235,14 +369,22 @@ roof.rotation.y=Math.PI/4;
 roof.scale.set(1,.8,.8);
 roof.castShadow=true;scene.add(roof);
 
-/* DOOR WITH HINGE */
+/* FRONT DOOR */
 const doorPivot=new THREE.Group();
 doorPivot.position.set(-1.05,.05,.12);
 scene.add(doorPivot);
-const door=box(2.1,3.9,.22,0,1.95,0,trim);
+
+const door=new THREE.Mesh(
+ new THREE.BoxGeometry(2.1,3.9,.22),trim
+);
 door.position.set(1.05,1.95,0);
-door.parent=doorPivot;
-const knob=new THREE.Mesh(new THREE.SphereGeometry(.075,16,12),material(0xe7bd68,.3));
+door.castShadow=true;
+doorPivot.add(door);
+
+const knob=new THREE.Mesh(
+ new THREE.SphereGeometry(.075,16,12),
+ material(0xd9b76f,.3)
+);
 knob.position.set(1.82,1.85,.15);
 doorPivot.add(knob);
 
@@ -253,26 +395,38 @@ box(2.4,.2,.4,0,4.15,.4,trim);
 
 /* WINDOWS */
 function windowLight(x){
- box(1.15,1.4,.12,x,2.7,.2,material(0xffd88b,.3));
+ box(1.15,1.4,.12,x,2.7,.2,material(0xffedc7,.3));
  box(1.3,.12,.2,x,2.7,.32,trim);
  box(.12,1.5,.2,x,2.7,.32,trim);
- const light=new THREE.PointLight(0xffc86f,2,5);
- light.position.set(x,2.7,.7);scene.add(light);
+ const light=new THREE.PointLight(0xffdba0,2,5);
+ light.position.set(x,2.7,.7);
+ scene.add(light);
 }
-windowLight(-3);windowLight(3);
+windowLight(-3);
+windowLight(3);
 
 /* PORCH */
-box(4,.2,2,0,-.02,1.3,material(0x75563a));
-for(let x of [-1.8,1.8])box(.18,3,.18,x,1.5,1.8,trim);
+box(4,.2,2,0,-.02,1.3,material(0xbca482));
+for(let x of [-1.8,1.8]){
+ box(.18,3,.18,x,1.5,1.8,trim);
+}
 
 /* TREES */
 function tree(x,z){
- const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.15,.22,2,8),material(0x60412a));
- trunk.position.set(x,1,z);trunk.castShadow=true;scene.add(trunk);
+ const trunk=new THREE.Mesh(
+  new THREE.CylinderGeometry(.15,.22,2,8),
+  material(0x876447)
+ );
+ trunk.position.set(x,1,z);
+ trunk.castShadow=true;scene.add(trunk);
+
  for(let i=0;i<3;i++){
-  const leaves=new THREE.Mesh(new THREE.SphereGeometry(1.1-i*.12,10,8),
-   material(i%2?0x245237:0x315d3e));
-  leaves.position.set(x,2.2+i*.65,z);leaves.scale.set(1.2,.9,1.1);
+  const leaves=new THREE.Mesh(
+   new THREE.SphereGeometry(1.1-i*.12,10,8),
+   material(i%2?0x66866a:0x829775)
+  );
+  leaves.position.set(x,2.2+i*.65,z);
+  leaves.scale.set(1.2,.9,1.1);
   leaves.castShadow=true;scene.add(leaves);
  }
 }
@@ -280,116 +434,197 @@ tree(-7,-1);tree(7,-2);tree(-6,6);tree(6,7);
 
 /* GARDEN LIGHTS */
 for(let x of [-3.5,3.5]){
- const lamp=box(.12,.8,.12,x,.4,4,material(0x80613c));
- const glow=new THREE.PointLight(0xffd28a,1.8,5);
+ box(.12,.8,.12,x,.4,4,material(0xb39a71));
+ const glow=new THREE.PointLight(0xffe1aa,1.8,5);
  glow.position.set(x,1,4);scene.add(glow);
- const bulb=new THREE.Mesh(new THREE.SphereGeometry(.12,12,12),
-  new THREE.MeshBasicMaterial({color:0xffe3a1}));
+ const bulb=new THREE.Mesh(
+  new THREE.SphereGeometry(.12,12,12),
+  new THREE.MeshBasicMaterial({color:0xffedc7})
+ );
  bulb.position.set(x,.95,4);scene.add(bulb);
 }
 
-/* FAMILY HALL - PART 2 */
-const hallWall = material(0x174638);
-const hallFloor = material(0x80694c);
-const goldFrame = material(0xd5ad60, 0.35);
-const photoSpace = new THREE.MeshStandardMaterial({
-  color: 0x172c25,
-  roughness: 0.9
+/* FAMILY HALL */
+const hallWall=material(0xf2e9d9);
+const hallFloor=material(0xd8c9b3,.45);
+const ceilingMat=material(0xfff9ee);
+const goldFrame=material(0xc6a46b,.38);
+const photoSpace=new THREE.MeshStandardMaterial({
+ color:0xe5dac8,roughness:.85
 });
 
-// Hall floor, walls and ceiling
-box(12, .2, 14, 0, -.12, -31.5, hallFloor);
-box(.3, 4.5, 14, -6, 2.25, -31.5, hallWall);
-box(.3, 4.5, 14, 6, 2.25, -31.5, hallWall);
-box(12, 4.5, .3, 0, 2.25, -38.5, hallWall);
-box(12, .2, 14, 0, 4.5, -31.5, material(0x263e34));
+/* FLOOR, WALLS AND CEILING */
+box(12,.2,14,0,-.12,-31.5,hallFloor);
 
-// A warm chandelier
-const chandelier = new THREE.Group();
-chandelier.position.set(0, 3.9, -31.5);
+box(.3,4.5,14,-6,2.25,-31.5,hallWall);
+box(.3,4.5,14,6,2.25,-31.5,hallWall);
+box(12,4.5,.3,0,2.25,-38.5,hallWall);
+box(12,.2,14,0,4.5,-31.5,ceilingMat);
+
+/* ENTRY WALL WITH CENTRAL OPENING */
+box(4.4,4.5,.3,-3.8,2.25,-24.5,hallWall);
+box(4.4,4.5,.3,3.8,2.25,-24.5,hallWall);
+box(3.2,1.1,.3,0,3.95,-24.5,hallWall);
+
+/* GOLDEN WALL TRIM */
+for(const x of [-5.75,5.75]){
+ box(.08,4.1,.08,x,2.25,-31.5,goldFrame);
+}
+box(11.7,.08,.08,0,4.15,-38.28,goldFrame);
+
+/* CHANDELIER */
+const chandelier=new THREE.Group();
+chandelier.position.set(0,3.9,-31.5);
 scene.add(chandelier);
 
-const chandelierStem = new THREE.Mesh(
-  new THREE.CylinderGeometry(.04, .04, .65, 12),
-  goldFrame
+const chandelierStem=new THREE.Mesh(
+ new THREE.CylinderGeometry(.04,.04,.65,12),goldFrame
 );
 chandelier.add(chandelierStem);
 
-const chandelierRing = new THREE.Mesh(
-  new THREE.TorusGeometry(.8, .055, 8, 32),
-  goldFrame
+const chandelierRing=new THREE.Mesh(
+ new THREE.TorusGeometry(.8,.055,8,32),goldFrame
 );
-chandelierRing.position.y = -.35;
+chandelierRing.position.y=-.35;
 chandelier.add(chandelierRing);
 
-const chandelierLight = new THREE.PointLight(0xffd28b, 3, 15);
-chandelierLight.position.set(0, -.5, 0);
+for(let i=0;i<6;i++){
+ const angle=i*Math.PI/3;
+ const bulb=new THREE.Mesh(
+  new THREE.SphereGeometry(.1,12,10),
+  new THREE.MeshBasicMaterial({color:0xffe5b0})
+ );
+ bulb.position.set(Math.cos(angle)*.8,-.35,Math.sin(angle)*.8);
+ chandelier.add(bulb);
+}
+const chandelierLight=new THREE.PointLight(0xffe1b7,2.5,16);
+chandelierLight.position.set(0,-.5,0);
 chandelier.add(chandelierLight);
 
-// Create one empty golden photo frame
-function makePhotoFrame(x, y, z, rotationY) {
-  const group = new THREE.Group();
-  group.position.set(x, y, z);
-  group.rotation.y = rotationY;
+/* PHOTO FRAMES - DIFFERENT SHAPES */
+const photoFrames=[];
 
-  const outer = new THREE.Mesh(
-    new THREE.BoxGeometry(1.25, 1.05, .13),
-    goldFrame
+function makePhotoFrame(x,y,z,rotationY,shape,scale=1){
+ const group=new THREE.Group();
+ group.position.set(x,y,z);
+ group.rotation.y=rotationY;
+ group.scale.setScalar(scale);
+
+ let outerGeometry;
+ let innerGeometry;
+
+ if(shape==="oval"){
+  outerGeometry=new THREE.CylinderGeometry(.67,.67,.12,48);
+  innerGeometry=new THREE.CylinderGeometry(.55,.55,.035,48);
+ }else if(shape==="arch"){
+  outerGeometry=new THREE.BoxGeometry(1.15,1.25,.13);
+  innerGeometry=new THREE.BoxGeometry(.96,1.06,.04);
+ }else if(shape==="square"){
+  outerGeometry=new THREE.BoxGeometry(1.15,1.15,.13);
+  innerGeometry=new THREE.BoxGeometry(.96,.96,.04);
+ }else if(shape==="landscape"){
+  outerGeometry=new THREE.BoxGeometry(1.5,1.05,.13);
+  innerGeometry=new THREE.BoxGeometry(1.3,.85,.04);
+ }else{
+  outerGeometry=new THREE.BoxGeometry(1.15,1.45,.13);
+  innerGeometry=new THREE.BoxGeometry(.96,1.26,.04);
+ }
+
+ const outer=new THREE.Mesh(outerGeometry,goldFrame);
+ outer.castShadow=true;
+ group.add(outer);
+
+ const inner=new THREE.Mesh(innerGeometry,photoSpace);
+ inner.position.z=.085;
+ group.add(inner);
+
+ /* ARCH TOP DETAIL */
+ if(shape==="arch"){
+  const archTop=new THREE.Mesh(
+   new THREE.TorusGeometry(.48,.055,8,32,Math.PI),
+   goldFrame
   );
-  outer.castShadow = true;
-  group.add(outer);
+  archTop.position.set(0,.52,.09);
+  group.add(archTop);
+ }
 
-  const inner = new THREE.Mesh(
-    new THREE.BoxGeometry(1.06, .86, .04),
-    photoSpace
-  );
-  inner.position.z = .085;
-  group.add(inner);
+ const light=new THREE.PointLight(0xffe2b5,.18,2);
+ light.position.set(0,0,.3);
+ group.add(light);
 
-  const innerLight = new THREE.PointLight(0xffd18a, .22, 2);
-  innerLight.position.set(0, 0, .3);
-  group.add(innerLight);
-
-  scene.add(group);
-  return group;
+ scene.add(group);
+ photoFrames.push(group);
+ return group;
 }
 
-// 8 frames on the left wall
-for (let i = 0; i < 8; i++) {
-  makePhotoFrame(-5.78, 2.35, -26.8 - i * 1.35, Math.PI / 2);
+/* LEFT WALL - FOUR FRAMES */
+const leftShapes=["portrait","oval","arch","square"];
+for(let i=0;i<4;i++){
+ makePhotoFrame(
+  -5.78,2.35,-27.8-i*2.75,
+  Math.PI/2,leftShapes[i],
+  i===1?.88:1
+ );
 }
 
-// 8 frames on the right wall
-for (let i = 0; i < 8; i++) {
-  makePhotoFrame(5.78, 2.35, -26.8 - i * 1.35, -Math.PI / 2);
+/* RIGHT WALL - FOUR FRAMES */
+const rightShapes=["square","portrait","oval","arch"];
+for(let i=0;i<4;i++){
+ makePhotoFrame(
+  5.78,2.35,-27.8-i*2.75,
+  -Math.PI/2,rightShapes[i],
+  i===2?.88:1
+ );
 }
 
-// 4 frames on the back wall
-for (let i = 0; i < 4; i++) {
-  makePhotoFrame(-3.6 + i * 2.4, 2.35, -38.28, 0);
+/* BACK WALL - FOUR FRAMES */
+const backShapes=["landscape","portrait","portrait","landscape"];
+for(let i=0;i<4;i++){
+ const positions=[-4.1,-1.4,1.4,4.1];
+ makePhotoFrame(
+  positions[i],2.35,-38.28,
+  0,backShapes[i],
+  i===0||i===3?.9:1
+ );
 }
 
-// Warm hall lights
-for (let x of [-4, 0, 4]) {
-  const light = new THREE.PointLight(0xffd49a, 1.1, 8);
-  light.position.set(x, 3.2, -31.5);
-  scene.add(light);
+/* FRONT ENTRY WALL - FOUR FRAMES */
+makePhotoFrame(-4.85,2.5,-24.28,Math.PI, "portrait",.72);
+makePhotoFrame(-3.35,2.5,-24.28,Math.PI, "oval",.72);
+makePhotoFrame(3.35,2.5,-24.28,Math.PI, "arch",.72);
+makePhotoFrame(4.85,2.5,-24.28,Math.PI, "square",.72);
+
+/* HALL LIGHTS */
+for(let x of [-4,0,4]){
+ const light=new THREE.PointLight(0xffe7c8,1.25,9);
+ light.position.set(x,3.2,-31.5);
+ scene.add(light);
 }
 
-/* STARS */
+/* STARS IN GARDEN */
 const starGeo=new THREE.BufferGeometry();
 const starPositions=[];
 for(let i=0;i<250;i++){
- starPositions.push((Math.random()-.5)*70,Math.random()*25+3,(Math.random()-.5)*70);
+ starPositions.push(
+  (Math.random()-.5)*70,
+  Math.random()*25+3,
+  (Math.random()-.5)*70
+ );
 }
-starGeo.setAttribute("position",new THREE.Float32BufferAttribute(starPositions,3));
-const stars=new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xffe7b0,size:.09}));
+starGeo.setAttribute(
+ "position",new THREE.Float32BufferAttribute(starPositions,3)
+);
+const stars=new THREE.Points(
+ starGeo,new THREE.PointsMaterial({color:0xffe7b0,size:.09})
+);
 scene.add(stars);
 
 /* WALKING AND LOOKING */
 let yaw=0,pitch=0;
-let moving=false,doorOpening=false,doorOpened=false,welcomeShown=false;
-let cameraPush=0;
+let doorOpening=false,doorOpened=false,welcomeShown=false;
+let inHall=false;
+let doorProgress=0;
+
 const keys={};
 const joystick={x:0,y:0};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -397,42 +632,64 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 addEventListener("keydown",e=>keys[e.key.toLowerCase()]=true);
 addEventListener("keyup",e=>keys[e.key.toLowerCase()]=false);
 
+/* JOYSTICK */
 const joy=document.getElementById("joystick");
 const stick=document.getElementById("stick");
 let joyActive=false;
+
 function joyMove(e){
  const r=joy.getBoundingClientRect();
- const cx=r.left+r.width/2,cy=r.top+r.height/2;
- const dx=e.clientX-cx,dy=e.clientY-cy;
- const len=Math.hypot(dx,dy),max=35;
+ const cx=r.left+r.width/2;
+ const cy=r.top+r.height/2;
+ const dx=e.clientX-cx;
+ const dy=e.clientY-cy;
+ const len=Math.hypot(dx,dy);
+ const max=35;
  const scale=len>max?max/len:1;
  const x=dx*scale,y=dy*scale;
+
  stick.style.transform=`translate(${x}px,${y}px)`;
- joystick.x=x/max;joystick.y=y/max;
+ joystick.x=x/max;
+ joystick.y=y/max;
 }
-joy.addEventListener("pointerdown",e=>{joyActive=true;joy.setPointerCapture(e.pointerId);joyMove(e)});
-joy.addEventListener("pointermove",e=>{if(joyActive)joyMove(e)});
-function resetJoy(){joyActive=false;joystick.x=0;joystick.y=0;stick.style.transform="translate(0,0)"}
+joy.addEventListener("pointerdown",e=>{
+ joyActive=true;
+ joy.setPointerCapture(e.pointerId);
+ joyMove(e);
+});
+joy.addEventListener("pointermove",e=>{
+ if(joyActive)joyMove(e);
+});
+function resetJoy(){
+ joyActive=false;
+ joystick.x=0;joystick.y=0;
+ stick.style.transform="translate(0,0)";
+}
 joy.addEventListener("pointerup",resetJoy);
 joy.addEventListener("pointercancel",resetJoy);
 
+/* LOOK AROUND */
 let lookActive=false,lastX=0,lastY=0;
+
 renderer.domElement.addEventListener("pointerdown",e=>{
  if(e.pointerType==="mouse"||e.clientX>innerWidth*.42){
-  lookActive=true;lastX=e.clientX;lastY=e.clientY;
+  lookActive=true;
+  lastX=e.clientX;lastY=e.clientY;
   renderer.domElement.setPointerCapture(e.pointerId);
  }
 });
 renderer.domElement.addEventListener("pointermove",e=>{
  if(!lookActive)return;
- const dx=e.clientX-lastX,dy=e.clientY-lastY;
+ const dx=e.clientX-lastX;
+ const dy=e.clientY-lastY;
  lastX=e.clientX;lastY=e.clientY;
- yaw-=dx*.004;pitch=clamp(pitch-dy*.003,-.65,.65);
+ yaw-=dx*.004;
+ pitch=clamp(pitch-dy*.003,-.65,.65);
 });
 renderer.domElement.addEventListener("pointerup",()=>lookActive=false);
 renderer.domElement.addEventListener("pointercancel",()=>lookActive=false);
 
-/* UI */
+/* UI REFERENCES */
 const intro=document.getElementById("intro");
 const hud=document.getElementById("hud");
 const prompt=document.getElementById("doorPrompt");
@@ -440,21 +697,22 @@ const welcome=document.getElementById("welcome");
 const nextStage=document.getElementById("nextStage");
 const hint=document.getElementById("hint");
 
+/* START */
 document.getElementById("startButton").addEventListener("click",()=>{
  intro.classList.add("hide");
  hud.style.display="block";
  hint.textContent="Walk towards the front door";
 });
 
+/* OPEN DOOR */
 document.getElementById("openDoor").addEventListener("click",()=>{
- if(doorOpened||doorOpening)return;
+ if(doorOpened||doorOpening||inHall)return;
  doorOpening=true;
  prompt.style.display="none";
  hint.textContent="A warm welcome awaits...";
 });
 
-/* DOOR OPENING CINEMATIC */
-let doorProgress=0;
+/* WELCOME SCREEN */
 function showWelcome(){
  if(welcomeShown)return;
  welcomeShown=true;
@@ -465,56 +723,65 @@ function showWelcome(){
  },900);
 }
 
-
-let inHall = false;
-
+/* ENTER FAMILY HALL */
 document.getElementById("enterHouse").addEventListener("click",()=>{
-  welcome.classList.remove("show");
+ welcome.classList.remove("show");
 
-  setTimeout(()=>{
-    welcome.style.display = "none";
-    nextStage.style.display = "none";
+ setTimeout(()=>{
+  welcome.style.display="none";
+  nextStage.style.display="none";
 
-    inHall = true;
-   welcomeShown = false;
-    camera.position.set(0, 1.65, -26);
-    yaw = 0;
-    pitch = 0;
+  inHall=true;
+  camera.position.set(0,1.65,-26);
+  yaw=0;
+  pitch=0;
 
-    prompt.style.display = "none";
-    hud.style.display = "block";
-    hint.textContent = "Welcome to our family hall ❤️";
-  }, 900);
+  /* FIX: allow movement and looking after entering the hall */
+  welcomeShown=false;
+
+  prompt.style.display="none";
+  hud.style.display="block";
+  hint.textContent="Welcome to our family hall ❤️";
+ },900);
 });
 
-
+/* BACK TO GARDEN */
 document.getElementById("backButton").addEventListener("click",()=>{
  nextStage.style.display="none";
  hud.style.display="block";
+ inHall=false;
  camera.position.set(0,1.65,5);
  yaw=0;pitch=0;
- doorPivot.rotation.y=0;doorProgress=0;
- doorOpened=false;doorOpening=false;welcomeShown=false;
+ doorPivot.rotation.y=0;
+ doorProgress=0;
+ doorOpened=false;
+ doorOpening=false;
+ welcomeShown=false;
  warmLight.intensity=0;
  prompt.style.display="none";
  hint.textContent="Walk towards the front door";
 });
 
+/* ANIMATION LOOP */
 const clock=new THREE.Clock();
 
 function animate(){
  requestAnimationFrame(animate);
  const dt=Math.min(clock.getDelta(),.05);
 
- if(!intro.classList.contains("hide")||nextStage.style.display==="flex"){
-  renderer.render(scene,camera);return;
+ if(!intro.classList.contains("hide")||
+    nextStage.style.display==="flex"){
+  renderer.render(scene,camera);
+  return;
  }
 
- if(!welcomeShown){
+ /* FIX: controls work in the hall even after welcome screen */
+ if(!welcomeShown || inHall){
   camera.rotation.set(pitch,yaw,0,"YXZ");
 
   if(!doorOpening){
    let forward=0,side=0;
+
    if(keys["w"]||keys["arrowup"])forward=1;
    if(keys["s"]||keys["arrowdown"])forward=-1;
    if(keys["a"]||keys["arrowleft"])side=-1;
@@ -522,64 +789,80 @@ function animate(){
 
    forward+=-joystick.y;
    side+=joystick.x;
+
    const length=Math.hypot(forward,side);
-   if(length>1){forward/=length;side/=length}
+   if(length>1){
+    forward/=length;
+    side/=length;
+   }
 
    const speed=3.1*dt;
-   const fx=-Math.sin(yaw),fz=-Math.cos(yaw);
-   const rx=Math.cos(yaw),rz=-Math.sin(yaw);
-   camera.position.x+= (fx*forward+rx*side)*speed;
-   camera.position.z+= (fz*forward+rz*side)*speed;
+   const fx=-Math.sin(yaw);
+   const fz=-Math.cos(yaw);
+   const rx=Math.cos(yaw);
+   const rz=-Math.sin(yaw);
 
-   
-if (inHall) {
-  camera.position.x = clamp(camera.position.x, -5.2, 5.2);
-  camera.position.z = clamp(camera.position.z, -37.2, -25.5);
-} else {
-  camera.position.x = clamp(camera.position.x, -10, 10);
-  camera.position.z = clamp(camera.position.z, -12, 10);
-}
+   camera.position.x+=(fx*forward+rx*side)*speed;
+   camera.position.z+=(fz*forward+rz*side)*speed;
+
+   if(inHall){
+    camera.position.x=clamp(camera.position.x,-5.2,5.2);
+    camera.position.z=clamp(camera.position.z,-37.2,-25.5);
+   }else{
+    camera.position.x=clamp(camera.position.x,-10,10);
+    camera.position.z=clamp(camera.position.z,-12,10);
+   }
 
    camera.position.y=1.65;
 
-   
-if (!inHall) {
-  const distance = Math.hypot(
-    camera.position.x,
-    camera.position.z - .4
-  );
+   if(!inHall){
+    const distance=Math.hypot(
+     camera.position.x,
+     camera.position.z-.4
+    );
 
-  if (distance < 3.6) {
-    prompt.style.display = "block";
-    hint.textContent = "You're at the front door";
-  } else {
-    prompt.style.display = "none";
-    hint.textContent = "Walk towards the front door";
-  }
-} else {
-  prompt.style.display = "none";
-  hint.textContent = "Explore the family memories ❤️";
-}
+    if(distance<3.6){
+     prompt.style.display="block";
+     hint.textContent="You're at the front door";
+    }else{
+     prompt.style.display="none";
+     hint.textContent="Walk towards the front door";
+    }
+   }else{
+    prompt.style.display="none";
+    hint.textContent="Explore the family memories ❤️";
+   }
 
   }else{
    doorProgress=Math.min(1,doorProgress+dt*.55);
    const eased=1-Math.pow(1-doorProgress,3);
+
    doorPivot.rotation.y=-1.25*eased;
    warmLight.intensity=5*eased;
-   cameraPush=eased;
-   camera.position.z=THREE.MathUtils.lerp(camera.position.z,1.3,dt*.5);
-   camera.position.x=THREE.MathUtils.lerp(camera.position.x,0,dt*.5);
+
+   camera.position.z=THREE.MathUtils.lerp(
+    camera.position.z,1.3,dt*.5
+   );
+   camera.position.x=THREE.MathUtils.lerp(
+    camera.position.x,0,dt*.5
+   );
+
    if(doorProgress>=1){
-    doorOpening=false;doorOpened=true;
+    doorOpening=false;
+    doorOpened=true;
     showWelcome();
    }
   }
  }
 
+ /* SUBTLE CHANDELIER LIGHT ANIMATION */
+ chandelierLight.intensity=2.4+Math.sin(clock.elapsedTime*1.5)*.12;
+
  renderer.render(scene,camera);
 }
 animate();
 
+/* RESIZE */
 addEventListener("resize",()=>{
  camera.aspect=innerWidth/innerHeight;
  camera.updateProjectionMatrix();
@@ -588,6 +871,7 @@ addEventListener("resize",()=>{
 </script>
 </body>
 </html>
+
 
 
 
